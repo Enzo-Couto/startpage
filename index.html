@@ -34,30 +34,39 @@ body[data-theme="portal"] .theme.portal { display: grid; }
 #switch button.on { background: #ccc; color: #111; }
 
 /* =================== TEMA 1: HOME =================== */
-body[data-theme="home"] { background: #1c1b26; }
+body[data-theme="home"] { background: #1c1b25; }
 #topo { position: fixed; inset: 0; width: 100%; height: 100%; }
 .home {
   position: relative; min-height: 100%;
   align-items: center; justify-content: center;
   font-family: "Space Mono", "JetBrains Mono", Consolas, monospace;
-  color: #c8c6d6;
+  color: #cfcde0; padding: 40px 20px;
 }
-.home .wrap { display: grid; grid-template-columns: auto auto; gap: 0 26px; align-items: start; }
-.home .head { grid-column: 1 / -1; text-align: center; margin-bottom: 22px; padding-left: 278px; }
-.home h1 { font-size: 34px; font-weight: 700; color: #c4a7f2; letter-spacing: .02em; }
-.home h1 b { color: #d6c2ff; }
-.home .now { margin-top: 18px; color: #8fb0f0; font-size: 17px; }
+.home .wrap {
+  display: grid; grid-template-columns: 252px auto; column-gap: 26px;
+  grid-template-areas: ". head" "pic cols";
+  align-items: start;
+  transform: translateX(-60px); /* o bloco de texto fica no centro, como na referência */
+}
+.home .head { grid-area: head; text-align: center; margin-bottom: 20px; }
+.home h1 { font-size: 34px; font-weight: 700; color: #c3a6f5; letter-spacing: .01em; line-height: 1.2; }
+.home h1 b { color: #d9c6ff; }
+.home .now { margin-top: 24px; color: #8aaef0; font-size: 17px; letter-spacing: .02em; }
 .home .pic {
-  width: 252px; height: 448px; border-radius: 3px;
+  grid-area: pic; width: 252px; height: 448px; border-radius: 3px;
   background: url("home-side.jpg") center / cover;
-  box-shadow: 0 10px 30px rgba(0,0,0,.55);
+  box-shadow: 0 8px 28px rgba(0,0,0,.5);
 }
-.home .cols { display: grid; grid-template-columns: repeat(2, minmax(180px, auto)); gap: 22px 40px; margin-top: -8px; }
-.home h2 { font-size: 21px; font-weight: 400; color: #8fb0f0; margin-bottom: 10px; }
+.home .cols { grid-area: cols; display: grid; grid-template-columns: auto auto; gap: 30px 52px; margin-top: -4px; }
+.home h2 { font-size: 21px; font-weight: 400; color: #8aaef0; margin-bottom: 16px; line-height: 1.2; }
 .home h2::before { content: "~/"; }
 .home ul { list-style: none; padding-left: 13px; }
-.home li a { font-size: 15.5px; line-height: 1.53; color: #c8c6d6; transition: color .15s; }
-.home li a:hover, .home li a:focus { color: #c4a7f2; outline: 0; }
+.home li a { font-size: 15.5px; line-height: 1.53; color: #cfcde0; transition: color .15s; }
+.home li a:hover, .home li a:focus { color: #c3a6f5; outline: 0; }
+@media (max-width: 760px) {
+  .home .wrap { grid-template-columns: 1fr; grid-template-areas: "head" "cols"; transform: none; }
+  .home .pic { display: none; }
+}
 
 /* =================== TEMA 2: RETRO =================== */
 body[data-theme="retro"] { background: #2a2420; overflow: hidden; }
@@ -244,9 +253,10 @@ body[data-theme="portal"] { background: #5b5e66; }
 const LINKS = {
   general: [["YouTube","https://www.youtube.com"],["Twitter","https://x.com"],["Reddit","https://www.reddit.com"],["Discord","https://discord.com/app"],["WhatsApp","https://web.whatsapp.com"]],
   chan:    [["/wg/","https://boards.4chan.org/wg/catalog"],["/g/","https://boards.4chan.org/g/catalog"],["/a/","https://boards.4chan.org/a/catalog"],["/v/","https://boards.4chan.org/v/catalog"],["/mu/","https://boards.4chan.org/mu/catalog"]],
-  dev:     [["GitHub","https://github.com"],["Claude","https://claude.ai"],["ArchWiki","https://wiki.archlinux.org"],["MDN","https://developer.mozilla.org"],["Hacker News","https://news.ycombinator.com"]],
+  dev:     [["GitHub","https://github.com"],["Claude","https://claude.ai"],["ArchWiki","https://wiki.archlinux.org"],["MDN","https://developer.mozilla.org"],["Gmail","https://mail.google.com"]],
+  news:    [["Hacker News","https://news.ycombinator.com"],["Slashdot","https://slashdot.org"],["Lobsters","https://lobste.rs"],["Ars Technica","https://arstechnica.com"],["Tecnoblog","https://tecnoblog.net"]],
   media:   [["MyAnimeList","https://myanimelist.net"],["AniList","https://anilist.co"],["Letterboxd","https://letterboxd.com"],["RateYourMusic","https://rateyourmusic.com"],["Twitch","https://www.twitch.tv"]],
-  misc:    [["Wallhaven","https://wallhaven.cc"],["r/startpages","https://www.reddit.com/r/startpages"],["Gmail","https://mail.google.com"],["Maps","https://www.google.com/maps"]],
+  misc:    [["Wallhaven","https://wallhaven.cc"],["r/startpages","https://www.reddit.com/r/startpages"],["Maps","https://www.google.com/maps"]],
 };
 const QUOTES = [
   "the rain doesn't stop, so you learn to like the sound.",
@@ -284,35 +294,43 @@ document.querySelectorAll("form.go").forEach(f => f.addEventListener("submit", e
 }));
 
 /* ======================= HOME ======================= */
-const homeOrder = ["general", "dev", "chan", "media", "misc"];
+const homeOrder = ["general", "dev", "news", "misc", "chan", "media"];
 for (const k of homeOrder) {
   $("#homeCols").append(el("div", {}, [el("h2", { textContent: k }), el("ul", {}, LINKS[k].map(l => el("li", {}, [link(l)])))]));
 }
 
 // fundo topográfico: isolinhas de ruído, desenhado uma vez
 function topo() {
+  // ruído Perlin em várias oitavas -> isolinhas finas e suaves (anti-aliased)
   const c = $("#topo"), x = c.getContext("2d");
-  const s = 2, W = Math.ceil(innerWidth / s), H = Math.ceil(innerHeight / s);
-  c.width = W; c.height = H;
-  const G = 64, grid = Array.from({ length: G * G }, () => Math.random());
-  const sm = t => t * t * (3 - 2 * t);
-  const n = (px, py) => {
-    const ix = Math.floor(px), iy = Math.floor(py), fx = sm(px - ix), fy = sm(py - iy);
-    const g = (a, b) => grid[((b % G + G) % G) * G + ((a % G + G) % G)];
-    const a = g(ix, iy) + (g(ix + 1, iy) - g(ix, iy)) * fx;
-    const b = g(ix, iy + 1) + (g(ix + 1, iy + 1) - g(ix, iy + 1)) * fx;
-    return a + (b - a) * fy;
+  const W = c.width = innerWidth, H = c.height = innerHeight;
+  const perm = new Uint8Array(512), p = [...Array(256).keys()].sort(() => Math.random() - .5);
+  for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+  const fade = t => t * t * t * (t * (t * 6 - 15) + 10), lerp = (a, b, t) => a + (b - a) * t;
+  const grad = (h, x, y) => ((h & 1) ? -x : x) + ((h & 2) ? -y : y);
+  const perlin = (x, y) => {
+    const X = Math.floor(x) & 255, Y = Math.floor(y) & 255; x -= Math.floor(x); y -= Math.floor(y);
+    const u = fade(x), v = fade(y), A = perm[X] + Y, B = perm[X + 1] + Y;
+    return lerp(lerp(grad(perm[A], x, y), grad(perm[B], x - 1, y), u),
+                lerp(grad(perm[A + 1], x, y - 1), grad(perm[B + 1], x - 1, y - 1), u), v);
   };
+  const LEVELS = 22, F = 1 / 520;
+  const L = new Float32Array(W * H);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++)
+    L[j * W + i] = (perlin(i * F, j * F) + .5 * perlin(i * F * 2.1 + 5, j * F * 2.1 + 9) + .22 * perlin(i * F * 4.3 + 11, j * F * 4.3 + 2)) * LEVELS;
   const img = x.createImageData(W, H), d = img.data;
+  const bg = [28, 27, 37], ln = [40, 39, 53];
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-    const v = n(i / 90, j / 90) * .65 + n(i / 40 + 7, j / 40 + 3) * .35;
-    const f = (v * 14) % 1;
-    const line = f < .07 ? 1 : 0;
-    const p = (j * W + i) * 4;
-    d[p] = 28 + line * 14; d[p + 1] = 27 + line * 14; d[p + 2] = 38 + line * 16; d[p + 3] = 255;
+    const k = j * W + i, v = L[k];
+    const gx = L[k + (i < W - 1 ? 1 : 0)] - L[k - (i > 0 ? 1 : 0)];
+    const gy = L[k + (j < H - 1 ? W : 0)] - L[k - (j > 0 ? W : 0)];
+    const g = Math.hypot(gx, gy) / 2 + 1e-6;
+    const f = v - Math.floor(v), dist = Math.min(f, 1 - f) / g;   // distância em px até a linha
+    const a = Math.max(0, 1 - dist / .85);
+    const q = k * 4;
+    d[q] = bg[0] + (ln[0] - bg[0]) * a; d[q + 1] = bg[1] + (ln[1] - bg[1]) * a; d[q + 2] = bg[2] + (ln[2] - bg[2]) * a; d[q + 3] = 255;
   }
   x.putImageData(img, 0, 0);
-  c.style.imageRendering = "auto";
 }
 
 /* ======================= RETRO ======================= */
@@ -352,6 +370,7 @@ $("#stage").append(
     box("Anime & Manga", [miniSearch("", "mal", "search MAL")]),
   ]),
   el("div", { className: "stack" }, [
+    box("news", [list("news")]),
     box("misc", [list("misc")]),
     box("Clock", [el("div", { className: "in", id: "portalClock", style: "text-align:center;font:bold 20px Verdana" })]),
   ]),

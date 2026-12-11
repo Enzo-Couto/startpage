@@ -246,7 +246,7 @@ body[data-theme="portal"] { background: #0e0f12; }
     <select name="e">
       <option value="d">DuckDuckGo</option><option value="g">Google</option>
       <option value="yt">YouTube</option><option value="w">Wikipedia</option>
-      <option value="gh">GitHub</option><option value="aw">ArchWiki</option>
+      <option value="gh">GitHub</option>
     </select>
     <button>Search</button><button type="button" id="cmds">cmds</button>
   </form>
@@ -264,7 +264,7 @@ body[data-theme="portal"] { background: #0e0f12; }
 const LINKS = {
   general: [["YouTube","https://www.youtube.com"],["Twitter","https://x.com"],["Reddit","https://www.reddit.com"],["Discord","https://discord.com/app"],["WhatsApp","https://web.whatsapp.com"]],
   chan:    [["/wg/","https://boards.4chan.org/wg/catalog"],["/g/","https://boards.4chan.org/g/catalog"],["/a/","https://boards.4chan.org/a/catalog"],["/v/","https://boards.4chan.org/v/catalog"],["/mu/","https://boards.4chan.org/mu/catalog"]],
-  dev:     [["GitHub","https://github.com"],["Claude","https://claude.ai"],["ArchWiki","https://wiki.archlinux.org"],["MDN","https://developer.mozilla.org"],["Gmail","https://mail.google.com"]],
+  dev:     [["GitHub","https://github.com"],["Claude","https://claude.ai"],["Gmail","https://mail.google.com"]],
   news:    [["Hacker News","https://news.ycombinator.com"],["Slashdot","https://slashdot.org"],["Lobsters","https://lobste.rs"],["Ars Technica","https://arstechnica.com"],["Tecnoblog","https://tecnoblog.net"]],
   media:   [["MyAnimeList","https://myanimelist.net"],["AniList","https://anilist.co"],["Letterboxd","https://letterboxd.com"],["RateYourMusic","https://rateyourmusic.com"],["Twitch","https://www.twitch.tv"]],
   misc:    [["Wallhaven","https://wallhaven.cc"],["r/startpages","https://www.reddit.com/r/startpages"],["Maps","https://www.google.com/maps"]],
@@ -373,7 +373,7 @@ const duo = (a, b) => el("div", { className: "box" }, [el("div", { className: "d
 $("#stage").append(
   el("div", { className: "stack" }, [
     box("Web Archive", [miniSearch("Wayback Machine", "wb", "url")]),
-    box("Encyclopedia", [miniSearch("", "w", "wikipedia"), miniSearch("", "aw", "archwiki")]),
+    box("Encyclopedia", [miniSearch("", "w", "wikipedia")]),
     duo("general", "chan"),
   ]),
   el("div", { className: "stack" }, [

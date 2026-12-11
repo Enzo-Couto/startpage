@@ -2,10 +2,23 @@
 
 Startpage pessoal para o Firefox, inspirada nas threads de startpage do /wg/.
 
-Três temas: **home** (escuro minimalista), **retro** (janela anos 90) e **portal** (portal anos 2000).
+Quatro temas: **home** (escuro minimalista), **retro** (janela anos 90), **portal** (portal anos 2000, escuro) e **chan** (estilo página inicial do 4chan, escuro).
 
-- `T` troca o tema · `/` foca a busca · `Esc` limpa
-- Bangs na busca: `!g !d !yt !w !gh !r !aw !mal !wb`
-- Links editáveis em `const LINKS` no `index.html`
+## Engrenagem (opções)
+Botão ⚙ no canto inferior direito (ou tecla `O`):
+- tema, título, seu nome (saudação), abrir links em nova aba
+- imagem do tema chan (as do repositório ou qualquer caminho/URL)
+- informações do tema chan: hora, outro fuso, data, contagens regressivas, clima (Open-Meteo) e notas
+- links de todos os temas, editados em JSON
+- exportar / importar as configurações
 
-Uso: Firefox → Configurações → Início → Página inicial → endereço personalizado `file:///caminho/para/index.html`.
+Tudo fica salvo no `localStorage` do navegador.
+
+## Atalhos
+`T` próximo tema · `O` opções · `N` notas (tema chan) · `/` busca · `Esc` fecha / limpa
+
+Bangs na busca: `!g !d !yt !w !gh !r !aw !mal !wb`
+
+## Uso
+Firefox → Configurações → Início → Página inicial → endereço personalizado `file:///caminho/para/index.html`.
+Para a nova aba, use um `autoconfig.cfg` com `AboutNewTab.newTabURL`.

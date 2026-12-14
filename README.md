@@ -1,25 +1,141 @@
 # startpage
 
-Startpage pessoal para o Firefox, inspirada nas threads de startpage do /wg/.
+Uma startpage (página inicial / nova aba) para o navegador, inspirada nas threads de startpage do /wg/. É **um único `index.html`**: sem instalar nada, sem servidor, sem conta. Tem 4 temas, busca com atalhos, clima, notícias e uma engrenagem para configurar tudo pelo próprio navegador.
 
-Quatro temas: **home** (escuro minimalista), **retro** (janela anos 90), **portal** (portal anos 2000, escuro) e **chan** (estilo página inicial do 4chan, escuro).
+| home | retro |
+|---|---|
+| ![tema home](docs/home.png) | ![tema retro](docs/retro.png) |
+| **portal** | **chan** |
+| ![tema portal](docs/portal.png) | ![tema chan](docs/chan.png) |
 
-## Engrenagem (opções)
-Botão ⚙ no canto inferior direito (ou tecla `O`):
-- tema, título, seu nome (saudação), abrir links em nova aba
-- imagem do tema chan (as do repositório ou qualquer caminho/URL)
-- informações do tema chan: hora, outro fuso, data, contagens regressivas, clima (Open-Meteo) e notas
-- colunas laterais do tema chan: notícias tech com imagens (feed RSS via rss2json, padrão Tecnoblog) e previsão de 7 dias (Open-Meteo)
-- links de todos os temas, editados em JSON
-- exportar / importar as configurações
+## Recursos
 
-Tudo fica salvo no `localStorage` do navegador.
+- **4 temas:** `home` (escuro minimalista com fundo topográfico), `retro` (janela anos 90 com efeito de monitor CRT), `portal` (portal anos 2000, escuro) e `chan` (estilo página inicial do 4chan, escuro). O ícone da aba muda junto com o tema.
+- **Busca com atalhos (bangs):** `!g` Google, `!d` DuckDuckGo, `!yt` YouTube, `!w` Wikipedia, `!gh` GitHub, `!r` Reddit, `!mal` MyAnimeList, `!wb` Wayback Machine, `!aw` ArchWiki. Digitar um endereço (`github.com`) abre o site direto.
+- **Engrenagem de opções** (botão ⚙ no canto ou tecla `O`):
+  - tema, título, seu nome (saudação) e abrir links em nova aba;
+  - **imagens e fundos** de cada tema: imagens incluídas, **imagem do seu computador**, endereço/caminho, **cor sólida** ou **gradiente** (com botão para sortear um);
+  - informações do tema chan: hora, hora em outra cidade, data, contagens regressivas, clima e notas;
+  - colunas laterais do tema chan: **notícias tech com imagens** (qualquer feed RSS) e **previsão do tempo de 7 dias**;
+  - links de todos os temas, editados em JSON;
+  - exportar e importar as configurações (backup).
+- **Fonte embutida** (Space Mono), então funciona sem internet. Só o clima e as notícias precisam de conexão.
 
-## Atalhos
-`T` próximo tema · `O` opções · `N` notas (tema chan) · `/` busca · `Esc` fecha / limpa
+## Como baixar
 
-Bangs na busca: `!g !d !yt !w !gh !r !aw !mal !wb`
+Escolha **um** dos jeitos abaixo e guarde a pasta num lugar fixo (por exemplo, `Documentos/startpage`). Se mover a pasta depois, é preciso atualizar o endereço no navegador.
 
-## Uso
-Firefox → Configurações → Início → Página inicial → endereço personalizado `file:///caminho/para/index.html`.
-Para a nova aba, use um `autoconfig.cfg` com `AboutNewTab.newTabURL`.
+**Opção 1: baixar o ZIP (mais fácil)**
+1. Nesta página do GitHub, clique no botão verde **Code** e depois em **Download ZIP**.
+2. Extraia o ZIP. Vai sair uma pasta `startpage-main`; renomeie para `startpage` se quiser.
+
+**Opção 2: com git**
+```sh
+git clone https://github.com/Enzo-Couto/startpage.git
+```
+Para atualizar depois: entre na pasta e rode `git pull`. As suas configurações não se perdem, porque ficam salvas no navegador, não nos arquivos.
+
+**Opção 3: com o GitHub CLI**
+```sh
+gh repo clone Enzo-Couto/startpage
+```
+
+Para testar, é só abrir o `index.html` com dois cliques.
+
+## Como usar no navegador
+
+O endereço da página é o caminho do `index.html` com `file:///` na frente, usando barras normais:
+
+| Sistema | Exemplo de endereço |
+|---|---|
+| Windows | `file:///C:/Users/SEU_USUARIO/Documents/startpage/index.html` |
+| Linux | `file:///home/SEU_USUARIO/startpage/index.html` |
+| macOS | `file:///Users/SEU_USUARIO/startpage/index.html` |
+
+Dica: abra o `index.html` no navegador e copie o endereço da barra.
+
+### Firefox: página inicial
+**Configurações → Início → Página inicial e novas janelas → Endereços personalizados…** e cole o endereço.
+
+### Firefox: nova aba
+O Firefox não deixa escolher a página de nova aba pelo menu. O jeito que funciona é o **autoconfig**: dois arquivos na pasta de instalação do Firefox. Os modelos estão na pasta [`firefox/`](firefox/) deste repositório.
+
+1. Abra o [`firefox/autoconfig.cfg`](firefox/autoconfig.cfg) e troque o endereço em `STARTPAGE` pelo seu.
+2. Copie os arquivos para a pasta do Firefox (precisa de permissão de administrador):
+
+| Sistema | `autoconfig.js` vai em | `autoconfig.cfg` vai em |
+|---|---|---|
+| Windows | `C:\Program Files\Mozilla Firefox\defaults\pref\` | `C:\Program Files\Mozilla Firefox\` |
+| Linux (pacote .deb ou tarball) | `/usr/lib/firefox/defaults/pref/` | `/usr/lib/firefox/` |
+| macOS | `/Applications/Firefox.app/Contents/Resources/defaults/pref/` | `/Applications/Firefox.app/Contents/Resources/` |
+
+3. Feche o Firefox por completo e abra de novo. A página inicial e as novas abas vão abrir a startpage.
+
+Observações:
+- **Ubuntu com Firefox snap** (o padrão do Ubuntu): a pasta do snap é somente leitura, então o autoconfig não funciona. Dá para configurar só a página inicial, ou trocar o snap pelo Firefox `.deb` do [repositório APT oficial da Mozilla](https://support.mozilla.org/kb/install-firefox-linux). Faça backup do perfil antes de trocar. Coloque a startpage numa pasta sem ponto no nome (por exemplo `~/startpage`), porque o snap não lê pastas ocultas.
+- Para desfazer, apague os dois arquivos.
+- Como o `autoconfig.cfg` também define a página inicial, trocar a página inicial pelas Configurações só dura até fechar o Firefox.
+
+### Chrome, Edge e Brave
+- **Página inicial:** Configurações → Ao iniciar → Abrir uma página específica → cole o endereço.
+- **Nova aba:** esses navegadores não aceitam um arquivo local como nova aba. Extensões como a *New Tab Override* até ajudam, mas, no modo de arquivo local, elas carregam só o HTML e as imagens não aparecem. Uma alternativa é publicar a pasta num site estático (por exemplo, GitHub Pages) e usar o endereço `https://` na extensão.
+
+## Personalizando
+
+Quase tudo se ajusta pela **engrenagem**, sem editar arquivos:
+
+- **Links:** em *Opções → Links*, no formato
+  ```json
+  {
+    "general": [["YouTube", "https://www.youtube.com"], ["Reddit", "https://www.reddit.com"]],
+    "dev": [["GitHub", "https://github.com"]]
+  }
+  ```
+  Cada chave é uma categoria. O tema retro mostra as 4 primeiras.
+- **Imagens e fundos:** em *Opções → Imagens e fundos*, para cada lugar (imagem lateral do home, fundo e janela do retro, fundo do portal, imagem do chan). Imagens enviadas do computador ficam salvas no navegador, reduzidas para no máximo 1600 px. Você também pode colocar arquivos na pasta e usar o nome no campo *endereço ou caminho* (por exemplo, `meu-wallpaper.jpg`).
+- **Notícias:** troque o feed RSS em *Opções → Colunas laterais*. O padrão é o do Tecnoblog.
+- **Clima:** escolha a cidade em *Opções → Informações*.
+- **Abrir num tema específico:** use `index.html#home`, `#retro`, `#portal` ou `#chan` no endereço. Isso não muda o tema salvo.
+
+Para mudar os **padrões** (para quem baixar a sua versão), edite `DEFAULT_LINKS` e `DEFAULTS` no começo do `<script>` do `index.html`.
+
+### Atalhos de teclado
+
+| Tecla | Ação |
+|---|---|
+| `/` | vai para a busca |
+| `T` | próximo tema |
+| `O` | abre as opções |
+| `N` | notas (tema chan) |
+| `Esc` | fecha as opções / limpa a busca |
+
+## Seus dados e privacidade
+
+- As configurações, as notas e as imagens enviadas ficam no `localStorage` do navegador, só na sua máquina. Limpar os dados do navegador apaga tudo, então use **Exportar** de vez em quando.
+- A página só acessa a internet para:
+  - **clima:** [Open-Meteo](https://open-meteo.com) (gratuita, sem conta); a cidade é enviada para buscar a previsão;
+  - **notícias:** [rss2json.com](https://rss2json.com), que converte o feed RSS (os sites não deixam uma página local ler o feed direto); só o endereço do feed é enviado;
+  - as imagens das notícias e os links que você clicar.
+- Desligar o clima e as notícias na engrenagem deixa a página 100% offline.
+
+## Estrutura
+
+```
+index.html        a página inteira (HTML, CSS e JS, com a fonte embutida)
+*.jpg             imagens padrão dos temas
+fonts/OFL.txt     licença da fonte Space Mono
+firefox/          modelos de autoconfig para a nova aba do Firefox
+docs/             capturas de tela deste README
+```
+
+## Créditos
+
+- Visual do tema **chan** inspirado em [olbaplegal/startpage](https://github.com/olbaplegal/startpage) e na página inicial do 4chan.
+- Fonte [Space Mono](https://github.com/googlefonts/spacemono), SIL Open Font License 1.1 ([`fonts/OFL.txt`](fonts/OFL.txt)).
+- `retro-side.jpg`: recorte de *Belshazzar's Feast* (1820), de John Martin, obra em domínio público.
+- `home-side.jpg`, `retro-bg.jpg` e `portal-bg.jpg`: geradas por código para este projeto, sob a mesma licença MIT.
+- Clima: [Open-Meteo](https://open-meteo.com). Notícias: [rss2json](https://rss2json.com).
+
+## Licença
+
+[MIT](LICENSE). Pode usar, modificar e distribuir à vontade, mantendo o aviso de autoria.

@@ -66,6 +66,15 @@ body[data-theme="chan"]   .theme.chan   { display: block; }
 #opts footer .grow { flex: 1; color: #cc6666; font-size: 12px; }
 #opts .btn { background: #373b41; color: #c5c8c6; border: 1px solid #555; padding: 4px 12px; cursor: pointer; font: 13px Arial; }
 #opts .btn:hover { border-color: #81a2be; }
+#opts .imgrow { align-items: start; }
+#opts .imgc { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+#opts .imgc select { width: auto; flex: 0 1 230px; }
+#opts .ctl { display: flex; gap: 6px; align-items: center; flex: 1 1 200px; }
+#opts .ctl input[type=text] { flex: 1; }
+#opts .sw { width: 46px; height: 28px; border: 1px solid #555; flex: none; }
+#opts input[type=color] { width: 34px; height: 26px; padding: 0 2px; border: 1px solid #444; background: #282a2e; cursor: pointer; }
+#opts input[type=range] { width: 90px; accent-color: #81a2be; }
+#opts .btn.sm { padding: 2px 8px; font-size: 12px; }
 #opts .btn.pri { background: #81a2be; color: #1d1f21; border-color: #81a2be; font-weight: bold; }
 
 /* =================== TEMA 1: HOME =================== */
@@ -89,7 +98,7 @@ body[data-theme="home"] { background: #1c1b25; }
 .home .now { margin-top: 24px; color: #8aaef0; font-size: 17px; letter-spacing: .02em; }
 .home .pic {
   grid-area: pic; width: 252px; height: 448px; border-radius: 3px;
-  background: url("home-side.jpg") center / cover;
+  background: var(--img-homeSide, url("home-side.jpg")) center / cover;
   box-shadow: 0 8px 28px rgba(0,0,0,.5);
 }
 .home .cols { grid-area: cols; display: grid; grid-template-columns: auto auto; gap: 30px 52px; margin-top: -4px; }
@@ -111,7 +120,7 @@ body[data-theme="retro"] { background: #2a2420; overflow: hidden; }
 }
 .retro::before { /* wallpaper levemente desfocado */
   content: ""; position: fixed; inset: -20px;
-  background: url("retro-bg.jpg") center / cover;
+  background: var(--img-retroBg, url("retro-bg.jpg")) center / cover;
   filter: blur(2px) saturate(1.05);
 }
 .retro::after { /* scanlines CRT + vinheta */
@@ -133,7 +142,7 @@ body[data-theme="retro"] { background: #2a2420; overflow: hidden; }
   font-size: 18px; letter-spacing: .08em; padding: 5px 10px 6px;
 }
 .win .body { display: grid; grid-template-columns: 36% 1fr; gap: 3px; background: #6f8fa0; }
-.win .art { background: url("retro-side.jpg") center / cover; min-height: 560px; border: 1px solid #2d3d48; }
+.win .art { background: var(--img-retroSide, url("retro-side.jpg")) center / cover; min-height: 560px; border: 1px solid #2d3d48; }
 .win .right { display: flex; flex-direction: column; gap: 3px; }
 .win .quote {
   background: #d9ddef; color: #1d2333; border: 1px solid #2d3d48;
@@ -198,8 +207,9 @@ body[data-theme="portal"] { background: #0e0f12; }
 }
 .portal .stage::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: url("portal-bg.jpg") center / cover; opacity: .22; filter: grayscale(1) brightness(.6);
+  background: var(--img-portalBg, url("portal-bg.jpg")) center / cover; opacity: .22; filter: grayscale(1) brightness(.6);
 }
+html[data-portalbg="custom"] .portal .stage::before { opacity: .55; filter: none; }
 .portal .stack { display: flex; flex-direction: column; gap: 8px; position: relative; }
 .portal .box {
   border: 1px solid var(--line); background: var(--box); position: relative; min-width: 180px;
@@ -262,7 +272,7 @@ body[data-theme="chan"] { background: #1d1f21; }
 .chan .cat > b, .chan .stat > b.t { display: block; font-weight: bold; text-decoration: underline; color: #c5c8c6; margin-bottom: 3px; text-transform: capitalize; }
 .chan .cat a { display: block; color: #81a2be; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chan a:hover { color: #5f89ac; }
-.chan .pic img { display: block; width: 100%; max-height: 440px; object-fit: cover; }
+.chan .pic .picimg { height: 420px; background: var(--img-chan, url("retro-bg.jpg")) center / cover; }
 .chan .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px 8px; }
 .chan .stat div { line-height: 16px; }
 .chan .stat div b { color: #c5c8c6; }
@@ -391,7 +401,7 @@ body[data-theme="chan"] { background: #1d1f21; }
       <div class="body sites" id="chanSites"></div>
     </div>
 
-    <div class="cbox pic" id="chanPic" hidden><img alt=""></div>
+    <div class="cbox pic" id="chanPic"><div class="picimg"></div></div>
 
     <div class="cbox" id="chanStatsBox">
       <header><h2>Stats</h2></header>
@@ -450,17 +460,13 @@ body[data-theme="chan"] { background: #1d1f21; }
       <div class="r"><label for="o-title">Título (tema chan)</label><input type="text" id="o-title" placeholder="startpage"></div>
       <div class="r"><label for="o-name">Seu nome</label><input type="text" id="o-name" placeholder="vazio = sem saudação"></div>
       <div class="r"><label for="o-newtab">Abrir links em nova aba</label><span><input type="checkbox" id="o-newtab"></span></div>
-      <div class="r"><label for="o-image">Imagem (tema chan)</label>
-        <select id="o-image">
-          <option value="">nenhuma</option>
-          <option value="retro-bg.jpg">quarto (retro-bg.jpg)</option>
-          <option value="portal-bg.jpg">rua (portal-bg.jpg)</option>
-          <option value="home-side.jpg">moto (home-side.jpg)</option>
-          <option value="retro-side.jpg">pintura (retro-side.jpg)</option>
-          <option value="custom">outra…</option>
-        </select></div>
-      <div class="r" id="o-imgrow"><label for="o-imgurl">Caminho ou URL</label><input type="text" id="o-imgurl" placeholder="minha-imagem.jpg ou https://…"></div>
     </section>
+
+    <section>
+      <h3>Imagens e fundos</h3>
+      <div id="o-imgs"></div>
+      <div class="hint">Para cada lugar, escolha uma das imagens incluídas, uma imagem do seu computador (fica salva no navegador, reduzida para no máximo 1600 px), um endereço, uma cor sólida ou um gradiente. "aleatório" sorteia um gradiente.</div>
+</section>
 
     <section>
       <h3>Informações (Stats)</h3>
@@ -525,11 +531,11 @@ const DEFAULT_LINKS = {
   misc:    [["Wallhaven","https://wallhaven.cc"],["r/startpages","https://www.reddit.com/r/startpages"],["Maps","https://www.google.com/maps"]],
   chan:    [["/wg/","https://boards.4chan.org/wg/"],["/g/","https://boards.4chan.org/g/"],["/a/","https://boards.4chan.org/a/"],["/v/","https://boards.4chan.org/v/"],["/mu/","https://boards.4chan.org/mu/"]],
 };
-const SETTINGS_VERSION = 2;
+const SETTINGS_VERSION = 3;
 const DEFAULTS = {
   v: SETTINGS_VERSION,
   theme: "home", title: "startpage", name: "", newTab: false,
-  image: "retro-bg.jpg", imageUrl: "",
+  imgs: {},   // imagens/fundos por lugar: veja SLOTS
   stats: { time: true, tz: false, date: true, countdown: true, weather: true, notes: false },
   sides: { news: true, forecast: true },
   newsFeed: "https://tecnoblog.net/feed/",
@@ -561,7 +567,8 @@ const link = ([t, h]) => el("a", { href: h, textContent: t });
 const pad = n => String(n).padStart(2, "0");
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  // devolve true, "quota" (sem espaço) ou "blocked" (o navegador não deixa salvar)
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return /quota/i.test(e.name + e.message) ? "quota" : "blocked"; } },
 };
 
 /* ======================= configurações ======================= */
@@ -577,6 +584,16 @@ function migrate(s) {
     }
     s.v = 2;
   }
+  if (s.v < 3) {   // "imagem do tema chan" antiga -> lugar "chan" das imagens
+    s.imgs = { ...(s.imgs || {}) };
+    if (!s.imgs.chan && "image" in s) {
+      if (s.image === "") s.imgs.chan = { mode: "none" };
+      else if (s.image === "custom" && String(s.imageUrl || "").trim()) s.imgs.chan = { mode: "url", url: String(s.imageUrl).trim() };
+      else if (s.image && s.image !== "retro-bg.jpg" && s.image !== "custom") s.imgs.chan = { mode: "builtin:" + s.image };
+    }
+    delete s.image; delete s.imageUrl;
+    s.v = 3;
+  }
   return s;
 }
 function loadSettings() {
@@ -590,7 +607,7 @@ function loadSettings() {
 let S = loadSettings();
 store.set("startSettings", S);
 const LINKS = () => (S.links && typeof S.links === "object" && Object.keys(S.links).length) ? S.links : DEFAULT_LINKS;
-const saveSettings = () => store.set("startSettings", S);
+const saveSettings = () => store.set("startSettings", S);   // false = não coube no armazenamento
 
 function validLinks(o) {
   if (!o || typeof o !== "object" || Array.isArray(o)) return "o JSON precisa ser um objeto: {\"categoria\": [[\"Nome\", \"https://…\"]]}";
@@ -718,12 +735,6 @@ function renderChan() {
   $("#chanGreet").textContent = S.name.trim() ? `${greetWord()}, ${S.name.trim()}.` : "";
   $("#chanSites").replaceChildren(...Object.keys(L).map(k =>
     el("div", { className: "cat" }, [el("b", { textContent: k }), ...L[k].map(link)])));
-  const src = S.image === "custom" ? S.imageUrl.trim() : S.image;
-  const img = $("#chanPic img");
-  img.onload = () => $("#chanPic").hidden = false;
-  img.onerror = () => $("#chanPic").hidden = true;   // caminho errado: some em vez de mostrar caixa vazia
-  $("#chanPic").hidden = true;
-  if (src) img.src = src; else img.removeAttribute("src");
   $("#newsCol").hidden = !S.sides.news;
   $("#fcCol").hidden = !S.sides.forecast;
   renderStats();
@@ -948,8 +959,118 @@ function setTheme(t, persist = true) {
 function applyNewTab() {
   $$(".theme a[href^='http']").forEach(a => { if (S.newTab) { a.target = "_blank"; a.rel = "noopener"; } else { a.removeAttribute("target"); a.removeAttribute("rel"); } });
 }
+/* ======================= imagens e fundos ======================= */
+const SLOTS = [
+  { id: "homeSide",  label: "home · imagem lateral",  file: "home-side.jpg" },
+  { id: "retroBg",   label: "retro · fundo",          file: "retro-bg.jpg" },
+  { id: "retroSide", label: "retro · imagem da janela", file: "retro-side.jpg" },
+  { id: "portalBg",  label: "portal · fundo",         file: "portal-bg.jpg" },
+  { id: "chan",      label: "chan · imagem",          file: "retro-bg.jpg" },
+];
+const BUILTIN = [["home-side.jpg", "céu roxo"], ["retro-bg.jpg", "quarto"], ["portal-bg.jpg", "cidade"], ["retro-side.jpg", "pintura (John Martin)"]];
+const slotOf = id => ({ mode: "default", c1: "#3b3a7a", c2: "#f2a68c", angle: 160, url: "", data: "", ...((S.imgs || {})[id] || {}) });
+const cssUrl = u => `url("${String(u).replace(/["\\\n\r]/g, c => encodeURIComponent(c))}")`;
+const hexOk = c => /^#[0-9a-f]{6}$/i.test(c) ? c : "#333333";
+function slotCss(d) {
+  if (d.mode === "none") return "none";
+  if (d.mode === "color") return `linear-gradient(${hexOk(d.c1)}, ${hexOk(d.c1)})`;
+  if (d.mode === "gradient") return `linear-gradient(${Math.round(+d.angle || 0)}deg, ${hexOk(d.c1)}, ${hexOk(d.c2)})`;
+  if (d.mode === "file") return d.data ? cssUrl(d.data) : null;
+  if (d.mode === "url") return d.url.trim() ? cssUrl(d.url.trim()) : null;
+  if (d.mode.startsWith("builtin:")) return cssUrl(d.mode.slice(8));
+  return null;   // padrão: o CSS usa a imagem original do tema
+}
+function applyImages() {
+  const root = document.documentElement;
+  for (const { id } of SLOTS) {
+    const v = slotCss(slotOf(id));
+    v ? root.style.setProperty(`--img-${id}`, v) : root.style.removeProperty(`--img-${id}`);
+  }
+  const pm = slotOf("portalBg").mode;
+  root.dataset.portalbg = pm === "default" || pm.startsWith("builtin:") ? "" : "custom";
+  $("#chanPic").hidden = slotOf("chan").mode === "none";
+}
+const hsl2hex = (h, s, l) => {
+  s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = n => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))))).toString(16).padStart(2, "0");
+  return `#${f(0)}${f(8)}${f(4)}`;
+};
+const shrinkImage = f => new Promise((res, rej) => {
+  if (!/^image\//.test(f.type)) return rej(new Error("o arquivo não é uma imagem"));
+  const u = URL.createObjectURL(f), im = new Image();
+  im.onload = () => {
+    const k = Math.min(1, 1600 / Math.max(im.width, im.height));
+    const c = el("canvas", { width: Math.round(im.width * k), height: Math.round(im.height * k) });
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(u); res(c.toDataURL("image/jpeg", .85));
+  };
+  im.onerror = () => { URL.revokeObjectURL(u); rej(new Error("não deu para abrir a imagem")); };
+  im.src = u;
+});
+let imgDraft = {};
+function buildImgRows() {
+  imgDraft = Object.fromEntries(SLOTS.map(({ id }) => [id, slotOf(id)]));
+  const opt = (v, t) => el("option", { value: v, textContent: t });
+  $("#o-imgs").replaceChildren(...SLOTS.map(({ id, label, file }) => {
+    const d = imgDraft[id];
+    const sel = el("select", { title: label }, [
+      opt("default", "padrão do tema"),
+      el("optgroup", { label: "imagens incluídas" }, BUILTIN.map(([f, n]) => opt("builtin:" + f, n))),
+      opt("color", "cor sólida"), opt("gradient", "gradiente"),
+      opt("file", "imagem do computador…"), opt("url", "endereço ou caminho"), opt("none", "nenhuma"),
+    ]);
+    sel.value = d.mode; if (sel.value !== d.mode) sel.value = d.mode = "default";
+    const sw = el("span", { className: "sw" });
+    const c1 = el("input", { type: "color", value: hexOk(d.c1), title: "cor 1" });
+    const c2 = el("input", { type: "color", value: hexOk(d.c2), title: "cor 2" });
+    const ang = el("input", { type: "range", min: 0, max: 360, step: 5, value: d.angle, title: "direção do gradiente" });
+    const rnd = el("button", { type: "button", className: "btn sm", textContent: "aleatório" });
+    const fileIn = el("input", { type: "file", accept: "image/*", hidden: true });
+    const fileBtn = el("button", { type: "button", className: "btn sm", textContent: d.data ? "trocar imagem…" : "escolher imagem…" });
+    const fileInfo = el("span", { className: "hint", textContent: d.data ? "imagem salva" : "nenhuma ainda" });
+    const url = el("input", { type: "text", value: d.url, placeholder: "minha-imagem.jpg ou https://…" });
+    const ctl = el("div", { className: "ctl" });
+    const preview = () => {
+      Object.assign(d, { c1: c1.value, c2: c2.value, angle: +ang.value, url: url.value });
+      const v = d.mode === "none" ? "repeating-linear-gradient(45deg, #333 0 4px, #222 4px 8px)" : (slotCss(d) || cssUrl(file));
+      sw.style.background = v; sw.style.backgroundSize = "cover"; sw.style.backgroundPosition = "center";
+    };
+    const setMode = () => {
+      d.mode = sel.value;
+      ctl.replaceChildren(...(d.mode === "color" ? [c1] : d.mode === "gradient" ? [c1, c2, ang, rnd]
+        : d.mode === "file" ? [fileBtn, fileInfo, fileIn] : d.mode === "url" ? [url] : []));
+      preview();
+    };
+    sel.addEventListener("change", setMode);
+    [c1, c2, ang, url].forEach(i => i.addEventListener("input", preview));
+    rnd.onclick = () => {
+      const h = Math.random() * 360;
+      c1.value = hsl2hex(h, 45 + Math.random() * 20, 18 + Math.random() * 14);
+      c2.value = hsl2hex((h + 40 + Math.random() * 100) % 360, 55 + Math.random() * 25, 50 + Math.random() * 18);
+      ang.value = Math.round(Math.random() * 72) * 5; preview();
+    };
+    fileBtn.onclick = () => fileIn.click();
+    fileIn.onchange = async () => {
+      const f = fileIn.files[0]; fileIn.value = ""; if (!f) return;
+      try { d.data = await shrinkImage(f); fileBtn.textContent = "trocar imagem…"; fileInfo.textContent = f.name; preview(); }
+      catch (e) { $("#o-err").textContent = "Imagem: " + e.message; }
+    };
+    setMode();
+    return el("div", { className: "r imgrow" }, [el("label", { textContent: label }), el("div", { className: "imgc" }, [sw, sel, ctl])]);
+  }));
+}
+function draftImgs() {
+  const out = {};
+  for (const { id } of SLOTS) {
+    const d = { ...imgDraft[id] };
+    if (d.mode !== "file") d.data = "";      // só guarda a imagem enviada se ela estiver em uso
+    if (d.mode !== "default" || d.data) out[id] = d;
+  }
+  return out;
+}
+
 function renderAll() {
-  renderHome(); renderRetro(); renderPortal(); renderChan(); applyNewTab(); tick();
+  renderHome(); renderRetro(); renderPortal(); renderChan(); applyImages(); applyNewTab(); tick();
 }
 
 /* ======================= opções (engrenagem) ======================= */
@@ -974,19 +1095,17 @@ function fillTzSelect() {
   $("#o-tz").replaceChildren(...groups);
   $("#o-tz").value = S.tz;
 }
-function syncImgRow() { $("#o-imgrow").style.display = $("#o-image").value === "custom" ? "" : "none"; }
 function openOpts() {
   $("#o-theme").value = S.theme; $("#o-title").value = S.title; $("#o-name").value = S.name;
-  $("#o-newtab").checked = S.newTab; $("#o-image").value = S.image; $("#o-imgurl").value = S.imageUrl;
+  $("#o-newtab").checked = S.newTab; buildImgRows();
   $$("[data-stat]").forEach(c => c.checked = !!S.stats[c.dataset.stat]);
   fillTzSelect(); $("#o-city").value = S.city; $("#o-cd").value = S.countdowns;
   $("#o-news").checked = S.sides.news; $("#o-fc").checked = S.sides.forecast; $("#o-feed").value = S.newsFeed;
   $("#o-links").value = JSON.stringify(LINKS(), null, 2).replace(/\[\n\s+("[^"]*"),\n\s+("[^"]*")\n\s+\]/g, "[$1, $2]");
-  $("#o-err").textContent = ""; syncImgRow();
+  $("#o-err").textContent = "";
   opts.classList.add("open"); $("#o-theme").focus();
 }
 const closeOpts = () => opts.classList.remove("open");
-$("#o-image").addEventListener("change", syncImgRow);
 $("#o-theme").addEventListener("change", e => setTheme(e.target.value, false)); // pré-visualiza
 $$("[data-close]").forEach(b => b.onclick = () => { setTheme(S.theme, false); closeOpts(); });
 opts.addEventListener("mousedown", e => { if (e.target === opts) { setTheme(S.theme, false); closeOpts(); } });
@@ -999,14 +1118,17 @@ $("#o-save").onclick = () => {
   S = {
     ...S,
     theme: $("#o-theme").value, title: $("#o-title").value, name: $("#o-name").value, newTab: $("#o-newtab").checked,
-    image: $("#o-image").value, imageUrl: $("#o-imgurl").value,
+    imgs: draftImgs(),
     stats: Object.fromEntries($$("[data-stat]").map(c => [c.dataset.stat, c.checked])),
     tz: $("#o-tz").value || DEFAULTS.tz, tzLabel: $("#o-tz").selectedOptions[0]?.dataset.label || S.tzLabel, city: $("#o-city").value, countdowns: $("#o-cd").value,
     sides: { news: $("#o-news").checked, forecast: $("#o-fc").checked }, newsFeed: $("#o-feed").value.trim() || DEFAULTS.newsFeed,
     links: JSON.stringify(links) === JSON.stringify(DEFAULT_LINKS) ? null : links,
   };
   if (cityChanged) store.set("startWeather2", null);
-  saveSettings(); setTheme(S.theme); renderAll(); closeOpts();
+  const ok = saveSettings(); setTheme(S.theme, false); renderAll();
+  if (ok === "quota") { $("#o-err").textContent = "Não coube no armazenamento do navegador: use uma imagem menor ou um endereço."; return; }
+  if (ok !== true) { $("#o-err").textContent = "O navegador não deixou salvar (janela privada ou bloqueio de dados do site). As mudanças valem só até fechar a aba."; return; }
+  closeOpts();
 };
 $("#gear").onclick = openOpts;
 
@@ -1034,7 +1156,9 @@ $("#importFile").addEventListener("change", async e => {
 $$("[data-act]").forEach(b => b.addEventListener("click", () => b.dataset.act === "export" ? exportCfg() : $("#importFile").click()));
 
 /* ======================= início ======================= */
-setTheme(S.theme, false);
+// index.html#chan abre num tema específico sem mudar o salvo (útil para favoritos e capturas)
+const hashTheme = decodeURIComponent(location.hash.slice(1));
+setTheme(THEMES.includes(hashTheme) ? hashTheme : S.theme, false);
 renderAll();
 setInterval(tick, 1000);
 addEventListener("resize", () => { clearTimeout(topo.t); topo.t = setTimeout(() => { topo.done = false; if (S.theme === "home") topo(); }, 200); });

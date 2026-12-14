@@ -4,7 +4,7 @@
 Para lançar uma versão nova:
   1. acrescente a versão no topo de `const CHANGELOG = [...]` no index.html;
   2. rode `python scripts/release.py`;
-  3. faça o commit e o push. Quem usa a startpage verá o aviso de versão nova.
+  3. faça o commit e o push. Quem usa o Tabux verá o aviso de versão nova.
 """
 import json, os, re, sys
 
@@ -20,7 +20,7 @@ with open(os.path.join(ROOT, "version.json"), "w", encoding="utf-8", newline="\n
     json.dump({"version": version, "date": date, "changelog": log}, f, ensure_ascii=False, indent=2)
     f.write("\n")
 
-md = ["# Changelog", "", "Todas as mudanças da startpage. A mesma lista aparece no botão de novidades, ao lado da engrenagem.", ""]
+md = ["# Changelog", "", "Todas as mudanças do Tabux. A mesma lista aparece no botão de novidades, ao lado da engrenagem.", ""]
 for v, d, items in log:
     md += [f"## v{v} ({d})", ""] + [f"- {t}" for t in items] + [""]
 with open(os.path.join(ROOT, "CHANGELOG.md"), "w", encoding="utf-8", newline="\n") as f:

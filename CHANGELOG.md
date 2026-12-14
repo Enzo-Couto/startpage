@@ -1,6 +1,6 @@
 # Changelog
 
-Todas as mudanças da startpage. A mesma lista aparece no botão de novidades, ao lado da engrenagem.
+Todas as mudanças do Tabux. A mesma lista aparece no botão de novidades, ao lado da engrenagem.
 
 ## v2.3.0 (2026-12-14)
 
@@ -8,6 +8,8 @@ Todas as mudanças da startpage. A mesma lista aparece no botão de novidades, a
 - Notícias tech e previsão do tempo também nos temas home, retro e portal (liga e desliga na engrenagem).
 - Tema portal reorganizado em 3 colunas alinhadas: buscas, links e relógio/clima/notícias.
 - Tema retro: filtro VHS nas janelas e no fundo, só nas janelas, só no fundo ou desligado (na engrenagem).
+- Temas portal e retro: notícias e previsão no centro ou nas laterais (na engrenagem).
+- O projeto agora se chama Tabux: github.com/Enzo-Couto/tabux. O endereço antigo continua funcionando.
 - Aviso quando sai uma versão nova, com botão para baixar o ZIP num clique e ver o que mudou.
 - Botão "Procurar atualização" na janela de novidades, e opção para desligar o aviso.
 

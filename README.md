@@ -1,6 +1,6 @@
-# startpage
+# Tabux
 
-Uma startpage (página inicial / nova aba) para o navegador, inspirada nas threads de startpage do /wg/. É **um único `index.html`**: sem instalar nada, sem servidor, sem conta. Tem 4 temas, busca com atalhos, clima, notícias e uma engrenagem para configurar tudo pelo próprio navegador.
+**Tabux** é uma startpage (página inicial / nova aba) para o navegador, inspirada nas threads de startpage do /wg/ e no jeito Linux de fazer as coisas: um arquivo, do seu jeito. É **um único `index.html`**: sem instalar nada, sem servidor, sem conta. Tem 4 temas, busca com atalhos, clima, notícias e uma engrenagem para configurar tudo pelo próprio navegador.
 
 | home | retro |
 |---|---|
@@ -10,7 +10,7 @@ Uma startpage (página inicial / nova aba) para o navegador, inspirada nas threa
 
 ## Recursos
 
-- **4 temas:** `home` (escuro minimalista com fundo topográfico), `retro` (janela anos 90 com filtro VHS, que pode ficar nas janelas, no fundo, nos dois ou desligado), `portal` (portal anos 2000, escuro) e `imageboard` (estilo página inicial de imageboard, escuro). O ícone da aba muda junto com o tema.
+- **4 temas:** `home` (escuro minimalista com fundo topográfico), `retro` (janela anos 90 com filtro VHS nas janelas, no fundo, nos dois ou desligado, e notícias e previsão embaixo ou nas laterais), `portal` (portal anos 2000, escuro) e `imageboard` (estilo página inicial de imageboard, escuro). O ícone da aba muda junto com o tema.
 - **Busca com atalhos (bangs) personalizáveis:** `!g lofi` ou `lofi !g`. Vêm prontos `!d` DuckDuckGo, `!g` Google, `!yt` YouTube, `!w` Wikipedia, `!gh` GitHub, `!r` Reddit, `!mal` MyAnimeList e `!wb` Wayback Machine, e **você cria os seus** pela engrenagem. Todos os temas mostram uma faixa com os atalhos: clique num para usar, ou em **+ atalho** para criar um. Digitar um endereço (`github.com`) abre o site direto.
 - **Engrenagem de opções** (botão ⚙ no canto ou tecla `O`):
   - tema, título, seu nome (saudação) e abrir links em nova aba;
@@ -26,31 +26,31 @@ Uma startpage (página inicial / nova aba) para o navegador, inspirada nas threa
 
 ## Como baixar
 
-Escolha **um** dos jeitos abaixo e guarde a pasta num lugar fixo (por exemplo, `Documentos/startpage`). Se mover a pasta depois, é preciso atualizar o endereço no navegador.
+Escolha **um** dos jeitos abaixo e guarde a pasta num lugar fixo (por exemplo, `Documentos/tabux`). Se mover a pasta depois, é preciso atualizar o endereço no navegador.
 
 **Opção 1: baixar o ZIP (mais fácil)**
 1. Nesta página do GitHub, clique no botão verde **Code** e depois em **Download ZIP**.
-2. Extraia o ZIP. Vai sair uma pasta `startpage-main`; renomeie para `startpage` se quiser.
+2. Extraia o ZIP. Vai sair uma pasta `tabux-main`; renomeie para `tabux` se quiser.
 
 **Opção 2: com git**
 ```sh
-git clone https://github.com/Enzo-Couto/startpage.git
+git clone https://github.com/Enzo-Couto/tabux.git
 ```
 Para atualizar depois: entre na pasta e rode `git pull`. As suas configurações não se perdem, porque ficam salvas no navegador, não nos arquivos.
 
 **Opção 3: com o GitHub CLI**
 ```sh
-gh repo clone Enzo-Couto/startpage
+gh repo clone Enzo-Couto/tabux
 ```
 
 Para testar, é só abrir o `index.html` com dois cliques.
 
 ## Como atualizar
 
-A startpage avisa sozinha quando sai uma versão nova (dá para desligar em *Opções → Atualizações e backup*). Também dá para procurar na mão, no botão de novidades → **Procurar atualização**.
+O Tabux avisa sozinho quando sai uma versão nova (dá para desligar em *Opções → Atualizações e backup*). Também dá para procurar na mão, no botão de novidades → **Procurar atualização**.
 
 1. Clique em **Baixar** no aviso. O ZIP da versão nova é baixado.
-2. Abra o ZIP e copie os arquivos de dentro da pasta `startpage-main` para a pasta da sua startpage, substituindo os antigos. O aviso mostra qual é a sua pasta.
+2. Abra o ZIP e copie os arquivos de dentro da pasta `tabux-main` para a pasta do Tabux, substituindo os antigos. O aviso mostra qual é a sua pasta.
 3. Recarregue a página.
 
 Suas configurações, notas e imagens não se perdem, porque ficam salvas no navegador, não nos arquivos. Se você baixou com git, basta rodar `git pull` na pasta.
@@ -63,9 +63,9 @@ O endereço da página é o caminho do `index.html` com `file:///` na frente, us
 
 | Sistema | Exemplo de endereço |
 |---|---|
-| Windows | `file:///C:/Users/SEU_USUARIO/Documents/startpage/index.html` |
-| Linux | `file:///home/SEU_USUARIO/startpage/index.html` |
-| macOS | `file:///Users/SEU_USUARIO/startpage/index.html` |
+| Windows | `file:///C:/Users/SEU_USUARIO/Documents/tabux/index.html` |
+| Linux | `file:///home/SEU_USUARIO/tabux/index.html` |
+| macOS | `file:///Users/SEU_USUARIO/tabux/index.html` |
 
 Dica: abra o `index.html` no navegador e copie o endereço da barra.
 
@@ -84,10 +84,10 @@ O Firefox não deixa escolher a página de nova aba pelo menu. O jeito que funci
 | Linux (pacote .deb ou tarball) | `/usr/lib/firefox/defaults/pref/` | `/usr/lib/firefox/` |
 | macOS | `/Applications/Firefox.app/Contents/Resources/defaults/pref/` | `/Applications/Firefox.app/Contents/Resources/` |
 
-3. Feche o Firefox por completo e abra de novo. A página inicial e as novas abas vão abrir a startpage.
+3. Feche o Firefox por completo e abra de novo. A página inicial e as novas abas vão abrir o Tabux.
 
 Observações:
-- **Ubuntu com Firefox snap** (o padrão do Ubuntu): a pasta do snap é somente leitura, então o autoconfig não funciona. Dá para configurar só a página inicial, ou trocar o snap pelo Firefox `.deb` do [repositório APT oficial da Mozilla](https://support.mozilla.org/kb/install-firefox-linux). Faça backup do perfil antes de trocar. Coloque a startpage numa pasta sem ponto no nome (por exemplo `~/startpage`), porque o snap não lê pastas ocultas.
+- **Ubuntu com Firefox snap** (o padrão do Ubuntu): a pasta do snap é somente leitura, então o autoconfig não funciona. Dá para configurar só a página inicial, ou trocar o snap pelo Firefox `.deb` do [repositório APT oficial da Mozilla](https://support.mozilla.org/kb/install-firefox-linux). Faça backup do perfil antes de trocar. Coloque a startpage numa pasta sem ponto no nome (por exemplo `~/tabux`), porque o snap não lê pastas ocultas.
 - Para desfazer, apague os dois arquivos.
 - Como o `autoconfig.cfg` também define a página inicial, trocar a página inicial pelas Configurações só dura até fechar o Firefox.
 
@@ -153,7 +153,7 @@ scripts/          release.py: gera version.json e CHANGELOG.md a partir do index
 
 1. Acrescente a versão nova no topo de `const CHANGELOG = [...]` no `index.html`.
 2. Rode `python scripts/release.py`, que atualiza o `version.json` e o `CHANGELOG.md`.
-3. Faça o commit e o push. Quem usa a startpage vê o aviso na próxima vez que ela consultar o GitHub.
+3. Faça o commit e o push. Quem usa o Tabux vê o aviso na próxima vez que ela consultar o GitHub.
 
 Num fork, troque `REPO` (perto de `UPDATE_URL`, no `index.html`) pelo seu `usuário/repositório`.
 

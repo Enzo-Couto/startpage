@@ -98,6 +98,19 @@ body[data-theme="chan"]   .theme.chan   { display: block; }
 #opts .sw { width: 46px; height: 28px; border: 1px solid #555; flex: none; }
 #opts input[type=color] { width: 34px; height: 26px; padding: 0 2px; border: 1px solid #444; background: #282a2e; cursor: pointer; }
 #opts input[type=range] { width: 90px; accent-color: #81a2be; }
+#o-bangsec { scroll-margin-top: 40px; }
+#opts .bk { display: grid; grid-template-columns: 74px 150px 1fr 26px; gap: 4px 6px; align-items: center; margin-bottom: 4px; }
+#opts .bk.h { color: #7d8085; font-size: 11px; margin-bottom: 2px; }
+#opts .bk .x { background: none; border: 1px solid #444; color: #cc6666; cursor: pointer; height: 24px; }
+#opts .bk .x:hover { border-color: #cc6666; }
+#opts .bk input.bad { border-color: #cc6666; }
+
+/* faixa de atalhos de busca (todos os temas) */
+.bangs { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+.bangs button { cursor: pointer; font: inherit; background: none; border: 1px solid currentColor; padding: 1px 7px; border-radius: 2px; white-space: nowrap; }
+.bangs button kbd { font: inherit; opacity: .6; margin-right: 4px; }
+.bangs button.add { border-style: dashed; opacity: .7; }
+.bangs button:hover, .bangs button:focus { opacity: 1; outline: 0; }
 #opts .btn.sm { padding: 2px 8px; font-size: 12px; }
 #opts .btn.pri { background: #81a2be; color: #1d1f21; border-color: #81a2be; font-weight: bold; }
 
@@ -120,6 +133,16 @@ body[data-theme="home"] { background: #1c1b25; }
 .home h1 { font-size: 34px; font-weight: 700; color: #c3a6f5; letter-spacing: .01em; line-height: 1.2; }
 .home h1 b { color: #d9c6ff; }
 .home .now { margin-top: 24px; color: #8aaef0; font-size: 17px; letter-spacing: .02em; }
+.home .hsearch { margin: 18px auto 0; width: min(420px, 100%); }
+.home .hsearch input {
+  width: 100%; background: rgba(20,19,30,.7); border: 1px solid #3d3a55; border-radius: 3px; outline: 0;
+  padding: 7px 12px; font: 14px "Space Mono", Consolas, monospace; color: #cfcde0;
+}
+.home .hsearch input:focus { border-color: #8f7cc8; }
+.home .hsearch input::placeholder { color: #6c6886; }
+.home .bangs { margin-top: 10px; font-size: 12px; }
+.home .bangs button { color: #8aaef0; border-color: #3d3a55; border-radius: 3px; opacity: .85; }
+.home .bangs button:hover, .home .bangs button:focus { color: #c3a6f5; border-color: #8f7cc8; }
 .home .pic {
   grid-area: pic; width: 252px; height: 448px; border-radius: 3px;
   background: var(--img-homeSide, url("home-side.jpg")) center / cover;
@@ -187,6 +210,9 @@ body[data-theme="retro"] { background: #2a2420; overflow: hidden; }
   font: 16px Tahoma, sans-serif; letter-spacing: .1em; color: #141824;
 }
 .win input::placeholder { color: #6a7290; }
+.win .bangs { width: 80%; margin-top: -14px; font: 12px Tahoma, sans-serif; letter-spacing: .06em; }
+.win .bangs button { color: #141824; border-color: #2d3d48; background: #c4cae6; border-radius: 0; padding: 1px 6px; }
+.win .bangs button:hover, .win .bangs button:focus { color: #f2f4ff; background: #3b5791; }
 
 /* =================== TEMA 3: PORTAL (escuro) =================== */
 body[data-theme="portal"] { background: #0e0f12; }
@@ -244,6 +270,9 @@ html[data-portalbg="custom"] .portal .stage::before { opacity: .55; filter: none
   font-size: 12px; padding: 2px 6px; font-weight: bold; border-bottom: 1px solid var(--line);
 }
 .portal .box .in { padding: 5px 6px; }
+.portal .bangs { padding: 6px; justify-content: flex-start; gap: 4px; max-width: 290px; }
+.portal .bangs button { color: var(--text); border-color: var(--fieldline); background: var(--field); font-size: 11px; padding: 1px 5px; }
+.portal .bangs button:hover, .portal .bangs button:focus { color: var(--accent); border-color: var(--accent); }
 .portal .box ul { list-style: none; padding: 4px 8px 4px 32px; }
 .portal .box li::before { content: "▫ "; margin-left: -14px; color: #5a5e68; }
 .portal .box a:hover { text-decoration: underline; color: var(--accent); }
@@ -292,6 +321,10 @@ body[data-theme="chan"] { background: #1d1f21; }
 }
 .chan .cbox > header input:focus { outline: 0; border-color: #81a2be; }
 .chan .body { padding: 6px 6px 10px; }
+.chan .bangs { justify-content: flex-start; padding: 6px; border-top: 1px solid #333; font-size: 12px; gap: 4px; }
+.chan .bangs > b { font-weight: bold; color: #7d8085; margin-right: 2px; align-self: center; }
+.chan .bangs button { color: #81a2be; border-color: #444; background: #282a2e; }
+.chan .bangs button:hover, .chan .bangs button:focus { color: #c5c8c6; border-color: #81a2be; }
 .chan .sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 12px 4px; }
 .chan .cat > b, .chan .stat > b.t { display: block; font-weight: bold; text-decoration: underline; color: #c5c8c6; margin-bottom: 3px; text-transform: capitalize; }
 .chan .cat a { display: block; color: #81a2be; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -360,6 +393,8 @@ body[data-theme="chan"] { background: #1d1f21; }
     <div class="head">
       <h1>Welcome <b>$HOME</b></h1>
       <div class="now" id="homeNow">—</div>
+      <form class="go hsearch"><input name="q" placeholder="search…  (/)" autocomplete="off" aria-label="Buscar"></form>
+      <div class="bangs" id="homeBangs"></div>
     </div>
     <div class="pic" aria-hidden="true"></div>
     <div class="cols" id="homeCols"></div>
@@ -376,6 +411,7 @@ body[data-theme="chan"] { background: #1d1f21; }
         <div class="quote" id="quote">…</div>
         <div class="panel">
           <form class="go"><input name="q" placeholder="search…  (!g !yt !w !gh)" autocomplete="off"></form>
+          <div class="bangs" id="retroBangs"></div>
           <div id="retroCats" style="display:contents"></div>
         </div>
       </div>
@@ -392,11 +428,7 @@ body[data-theme="chan"] { background: #1d1f21; }
   <nav class="side" id="portalLeft"></nav>
   <form class="searchrow go" id="portalSearch">
     <input name="q" autocomplete="off">
-    <select name="e">
-      <option value="d">DuckDuckGo</option><option value="g">Google</option>
-      <option value="yt">YouTube</option><option value="w">Wikipedia</option>
-      <option value="gh">GitHub</option>
-    </select>
+    <select name="e" id="portalEngine" aria-label="Onde buscar"></select>
     <button>Search</button><button type="button" id="cmds">cmds</button>
   </form>
   <nav class="side r" id="portalRight"></nav>
@@ -423,6 +455,7 @@ body[data-theme="chan"] { background: #1d1f21; }
         <form class="go"><input name="q" placeholder="pesquisar… (!g !yt !w)" autocomplete="off"></form>
       </header>
       <div class="body sites" id="chanSites"></div>
+      <div class="bangs" id="chanBangs"></div>
     </div>
 
     <div class="cbox pic" id="chanPic"><div class="picimg"></div></div>
@@ -441,10 +474,7 @@ body[data-theme="chan"] { background: #1d1f21; }
       <div class="body stats">
         <div class="stat"><b class="t">Página</b>
           <div><kbd>/</kbd> busca</div><div><kbd>T</kbd> próximo tema</div><div><kbd>O</kbd> opções</div><div><kbd>C</kbd> novidades</div><div><kbd>N</kbd> notas</div><div><kbd>Esc</kbd> fecha / limpa</div></div>
-        <div class="stat"><b class="t">Busca</b>
-          <div><kbd>!g</kbd> Google</div><div><kbd>!yt</kbd> YouTube</div><div><kbd>!w</kbd> Wikipedia</div><div><kbd>!gh</kbd> GitHub</div></div>
-        <div class="stat"><b class="t">&nbsp;</b>
-          <div><kbd>!r</kbd> Reddit</div><div><kbd>!mal</kbd> MyAnimeList</div><div><kbd>!wb</kbd> Wayback</div><div><kbd>!d</kbd> DuckDuckGo</div></div>
+        <div id="chanBangKeys" style="display:contents"></div>
       </div>
     </div>
 
@@ -536,6 +566,18 @@ body[data-theme="chan"] { background: #1d1f21; }
       <div class="hint">As notícias passam pelo rss2json.com (gratuito), porque os sites não deixam uma página local ler o feed direto. Só o endereço do feed é enviado. A previsão usa a cidade do clima.</div>
     </section>
 
+    <section id="o-bangsec">
+      <h3>Atalhos de busca</h3>
+      <div class="bk h"><span>código</span><span>nome</span><span>endereço de busca (<code>%s</code> = o que você digitou)</span><span></span></div>
+      <div id="o-bangs"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">
+        <button type="button" class="btn" id="o-bang-add">+ Adicionar atalho</button>
+        <button type="button" class="btn" id="o-bang-reset">Restaurar atalhos padrão</button>
+      </div>
+      <div class="r"><label for="o-defbang">Busca padrão</label><select id="o-defbang"></select></div>
+      <div class="hint">Use na busca como <code>!yt lofi</code> ou <code>lofi !yt</code>. Para descobrir o endereço de um site, pesquise algo nele, copie o endereço da página de resultados e troque o termo pesquisado por <code>%s</code>. Exemplo: <code>https://tecnoblog.net/?s=%s</code>.</div>
+    </section>
+
     <section>
       <h3>Links</h3>
       <textarea id="o-links" rows="12" spellcheck="false"></textarea>
@@ -573,6 +615,7 @@ const DEFAULTS = {
   stats: { time: true, tz: false, date: true, countdown: true, weather: true, notes: false },
   sides: { news: true, forecast: true },
   newsFeed: "https://tecnoblog.net/feed/",
+  bangs: null, defBang: "d",
   tz: "America/Sao_Paulo", tzLabel: "Brasília", city: "",
   countdowns: "Ano Novo | 01-01\nNatal | 12-25",
   links: null,
@@ -584,13 +627,18 @@ const QUOTES = [
   "slow is smooth, smooth is fast.",
   "you were here yesterday too. welcome back.",
 ];
-const ENGINES = {
-  d: "https://duckduckgo.com/?q=", g: "https://www.google.com/search?q=",
-  yt: "https://www.youtube.com/results?search_query=", w: "https://pt.wikipedia.org/w/index.php?search=",
-  gh: "https://github.com/search?q=", r: "https://www.reddit.com/search/?q=",
-  aw: "https://wiki.archlinux.org/index.php?search=", mal: "https://myanimelist.net/search/all?q=",
-  wb: "https://web.archive.org/web/*/",
-};
+/* atalhos de busca padrão: [código, nome, endereço]. %s = termo codificado; %r = termo como foi digitado.
+   Cada pessoa edita os seus pela engrenagem (Opções → Atalhos de busca). */
+const DEFAULT_BANGS = [
+  ["d", "DuckDuckGo", "https://duckduckgo.com/?q=%s"],
+  ["g", "Google", "https://www.google.com/search?q=%s"],
+  ["yt", "YouTube", "https://www.youtube.com/results?search_query=%s"],
+  ["w", "Wikipedia", "https://pt.wikipedia.org/w/index.php?search=%s"],
+  ["gh", "GitHub", "https://github.com/search?q=%s"],
+  ["r", "Reddit", "https://www.reddit.com/search/?q=%s"],
+  ["mal", "MyAnimeList", "https://myanimelist.net/search/all?q=%s"],
+  ["wb", "Wayback Machine", "https://web.archive.org/web/*/%r"],
+];
 const THEMES = ["home", "retro", "portal", "chan"];
 
 /* ======================= helpers ======================= */
@@ -641,6 +689,8 @@ function loadSettings() {
 let S = loadSettings();
 store.set("startSettings", S);
 const LINKS = () => (S.links && typeof S.links === "object" && Object.keys(S.links).length) ? S.links : DEFAULT_LINKS;
+const BANGS = () => Array.isArray(S.bangs) && S.bangs.length ? S.bangs : DEFAULT_BANGS;
+const engines = () => Object.fromEntries(BANGS().map(([k, , u]) => [k, u]));
 const saveSettings = () => store.set("startSettings", S);   // false = não coube no armazenamento
 
 function validLinks(o) {
@@ -653,18 +703,20 @@ function validLinks(o) {
 }
 
 /* ======================= busca ======================= */
-function search(raw, eng = "d") {
+function search(raw, eng = S.defBang) {
   let q = raw.trim(); if (!q) return;
+  const ENGINES = engines();
   if (!q.includes(" ") && /^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(q)) {
     location.href = /^https?:/.test(q) ? q : "https://" + q; return;
   }
   const lead = q.match(/^!(\S+)\s+(.*)$/), tail = q.match(/^(.*?)\s+!(\S+)$/);
   if (lead && ENGINES[lead[1]]) [eng, q] = [lead[1], lead[2]];
   else if (tail && ENGINES[tail[2]]) [eng, q] = [tail[2], tail[1]];
-  location.href = ENGINES[eng] + (eng === "wb" ? q : encodeURIComponent(q));
+  const tpl = ENGINES[eng] || ENGINES[S.defBang] || BANGS()[0][2];
+  location.href = tpl.replace(/%s/g, encodeURIComponent(q)).replace(/%r/g, q);
 }
 $$("form.go").forEach(f => f.addEventListener("submit", e => {
-  e.preventDefault(); search(f.q.value, f.e ? f.e.value : "d");
+  e.preventDefault(); search(f.q.value, f.e ? f.e.value : S.defBang);
 }));
 
 /* ======================= HOME ======================= */
@@ -745,11 +797,12 @@ function renderPortal() {
   const pairs = []; for (let i = 0; i < keys.length; i += 2) pairs.push(pairBox(keys[i], keys[i + 1]));
   const stacks = [
     [box("Web Archive", [miniSearch("Wayback Machine", "wb", "url")]), box("Encyclopedia", [miniSearch("", "w", "wikipedia")])],
-    [box("Anime & Manga", [miniSearch("", "mal", "search MAL")])],
+    [box("Anime & Manga", [miniSearch("", "mal", "search MAL")]), box("Search shortcuts", [el("div", { className: "bangs", id: "portalBangs" })])],
     [box("Clock", [el("div", { className: "in", id: "portalClock", style: "text-align:center;font:bold 20px Verdana;color:#f0a830" })])],
   ];
   pairs.forEach((p, i) => stacks[i % 3].splice(i % 3 === 2 ? stacks[2].length - 1 : stacks[i % 3].length, 0, p));
   $("#stage").replaceChildren(...stacks.map(s => el("div", { className: "stack" }, s)));
+  $("#portalBangs").replaceChildren(...bangBar(() => $("#portalSearch input")));
   $("#portalLeft").replaceChildren(
     ...[["Home", "#"], ["Gmail", "https://mail.google.com"], ["YouTube", "https://www.youtube.com"], ["GitHub", "https://github.com"]].map(link),
     ...(L.chan ? [el("h4", { textContent: "boards" }), ...L.chan.map(link)] : []),
@@ -759,7 +812,7 @@ function renderPortal() {
   );
 }
 $("#cmds").addEventListener("click", () =>
-  alert("bangs: " + Object.keys(ENGINES).map(k => "!" + k).join("  ") + "\nex.: !yt lofi  ·  lain !w\n\natalhos: / busca · T troca tema · O opções · Esc limpa"));
+  alert("bangs:\n" + BANGS().map(([k, n]) => `  !${k}  ${n}`).join("\n") + "\n\nex.: !yt lofi  ·  lain !w\n\natalhos: / busca · T troca tema · O opções · C novidades · Esc limpa\nnovos atalhos de busca: engrenagem → Atalhos de busca"));
 
 /* ======================= CHAN ======================= */
 function renderChan() {
@@ -1103,8 +1156,32 @@ function draftImgs() {
   return out;
 }
 
+/* ======================= faixa de atalhos de busca ======================= */
+// clicar num atalho põe "!código " na busca do tema; o "+" abre a engrenagem na seção dos atalhos
+function bangBar(input, label) {
+  const kids = BANGS().map(([k, n]) => {
+    const b = el("button", { type: "button", title: `!${k} ${n}` }, [el("kbd", { textContent: "!" + k }), n]);
+    b.onclick = () => { const i = input(); if (!i) return; i.value = `!${k} ` + i.value.replace(/^!\S+\s*/, ""); i.focus(); };
+    return b;
+  });
+  const add = el("button", { type: "button", className: "add", textContent: "+ atalho", title: "Criar um atalho de busca" });
+  add.onclick = () => openOpts("bangs");
+  return [...(label ? [el("b", { textContent: label })] : []), ...kids, add];
+}
+function renderBangs() {
+  $("#homeBangs").replaceChildren(...bangBar(() => $(".home .hsearch input")));
+  $("#retroBangs").replaceChildren(...bangBar(() => $(".win input")));
+  $("#chanBangs").replaceChildren(...bangBar(() => $(".chan header input"), "busca:"));
+  const sel = $("#portalEngine"), cur = sel.value;
+  sel.replaceChildren(...BANGS().map(([k, n]) => el("option", { value: k, textContent: n })));
+  sel.value = BANGS().some(b => b[0] === cur) ? cur : (BANGS().some(b => b[0] === S.defBang) ? S.defBang : BANGS()[0][0]);
+  const half = Math.ceil(BANGS().length / 2);
+  $("#chanBangKeys").replaceChildren(...[BANGS().slice(0, half), BANGS().slice(half)].map((part, i) =>
+    el("div", { className: "stat" }, [el("b", { className: "t", innerHTML: i ? "&nbsp;" : "Busca" }),
+      ...part.map(([k, n]) => el("div", {}, [el("kbd", { textContent: "!" + k }), " " + n]))])));
+}
 function renderAll() {
-  renderHome(); renderRetro(); renderPortal(); renderChan(); applyImages(); applyNewTab(); tick();
+  renderHome(); renderRetro(); renderPortal(); renderChan(); renderBangs(); applyImages(); applyNewTab(); tick();
 }
 
 /* ======================= opções (engrenagem) ======================= */
@@ -1129,15 +1206,58 @@ function fillTzSelect() {
   $("#o-tz").replaceChildren(...groups);
   $("#o-tz").value = S.tz;
 }
-function openOpts() {
+function bangRow([k, n, u] = ["", "", ""]) {
+  const row = el("div", { className: "bk" }, [
+    el("input", { type: "text", value: k, placeholder: "yt", className: "bk-k", spellcheck: false }),
+    el("input", { type: "text", value: n, placeholder: "YouTube", className: "bk-n" }),
+    el("input", { type: "text", value: u, placeholder: "https://site.com/busca?q=%s", className: "bk-u", spellcheck: false }),
+    el("button", { type: "button", className: "x", textContent: "×", title: "Remover" }),
+  ]);
+  row.querySelector(".x").onclick = () => { row.remove(); fillDefBang(); };
+  row.querySelector(".bk-k").oninput = row.querySelector(".bk-n").oninput = fillDefBang;
+  return row;
+}
+function fillDefBang() {
+  const sel = $("#o-defbang"), cur = sel.value || S.defBang;
+  const rows = $$("#o-bangs .bk").map(r => [r.querySelector(".bk-k").value.trim().replace(/^!/, "").toLowerCase(), r.querySelector(".bk-n").value.trim()]).filter(([k]) => k);
+  sel.replaceChildren(...rows.map(([k, n]) => el("option", { value: k, textContent: `${n || k} (!${k})` })));
+  sel.value = rows.some(r => r[0] === cur) ? cur : (rows[0]?.[0] || "");
+}
+function fillBangs(list) { $("#o-bangs").replaceChildren(...list.map(bangRow)); fillDefBang(); }
+// lê e confere o editor: devolve [lista] ou [null, erro]
+function readBangs() {
+  const out = [], seen = new Set();
+  $$("#o-bangs input").forEach(i => i.classList.remove("bad"));
+  for (const r of $$("#o-bangs .bk")) {
+    const [ik, inm, iu] = [".bk-k", ".bk-n", ".bk-u"].map(c => r.querySelector(c));
+    const k = ik.value.trim().replace(/^!/, "").toLowerCase(), n = inm.value.trim(); let u = iu.value.trim();
+    if (!k && !n && !u) continue;
+    if (!/^[a-z0-9]{1,12}$/.test(k)) { ik.classList.add("bad"); ik.focus(); return [null, `Atalho "${k || n || u}": o código deve ter só letras e números, sem espaços (ex.: yt).`]; }
+    if (seen.has(k)) { ik.classList.add("bad"); ik.focus(); return [null, `O código !${k} aparece mais de uma vez.`]; }
+    if (!/^https?:\/\/\S+$/i.test(u)) { iu.classList.add("bad"); iu.focus(); return [null, `Atalho !${k}: o endereço precisa começar com https://.`]; }
+    if (!/%[sr]/.test(u)) u += "%s";
+    seen.add(k); out.push([k, n || k, u]);
+  }
+  if (!out.length) return [null, "Deixe pelo menos um atalho de busca."];
+  return [out];
+}
+$("#o-bang-add").onclick = () => { const r = bangRow(); $("#o-bangs").append(r); r.querySelector("input").focus(); };
+$("#o-bang-reset").onclick = () => fillBangs(DEFAULT_BANGS);
+
+function openOpts(section) {
   $("#o-theme").value = S.theme; $("#o-title").value = S.title; $("#o-name").value = S.name;
   $("#o-newtab").checked = S.newTab; buildImgRows();
   $$("[data-stat]").forEach(c => c.checked = !!S.stats[c.dataset.stat]);
   fillTzSelect(); $("#o-city").value = S.city; $("#o-cd").value = S.countdowns;
   $("#o-news").checked = S.sides.news; $("#o-fc").checked = S.sides.forecast; $("#o-feed").value = S.newsFeed;
   $("#o-links").value = JSON.stringify(LINKS(), null, 2).replace(/\[\n\s+("[^"]*"),\n\s+("[^"]*")\n\s+\]/g, "[$1, $2]");
+  fillBangs(BANGS()); $("#o-defbang").value = BANGS().some(b => b[0] === S.defBang) ? S.defBang : $("#o-defbang").value;
   $("#o-err").textContent = "";
-  opts.classList.add("open"); $("#o-theme").focus();
+  opts.classList.add("open");
+  if (section === "bangs") {
+    $("#o-bangsec").scrollIntoView({ block: "start" });
+    const r = bangRow(); $("#o-bangs").append(r); r.querySelector("input").focus();
+  } else $("#o-theme").focus();
 }
 const closeOpts = () => opts.classList.remove("open");
 $("#o-theme").addEventListener("change", e => setTheme(e.target.value, false)); // pré-visualiza
@@ -1148,6 +1268,7 @@ $("#o-save").onclick = () => {
   let links;
   try { links = JSON.parse($("#o-links").value); } catch (e) { $("#o-err").textContent = "Links: JSON inválido (" + e.message + ")"; return; }
   const err = validLinks(links); if (err) { $("#o-err").textContent = "Links: " + err; return; }
+  const [bangs, bangErr] = readBangs(); if (bangErr) { $("#o-err").textContent = bangErr; return; }
   const cityChanged = $("#o-city").value.trim() !== S.city.trim();
   S = {
     ...S,
@@ -1157,6 +1278,8 @@ $("#o-save").onclick = () => {
     tz: $("#o-tz").value || DEFAULTS.tz, tzLabel: $("#o-tz").selectedOptions[0]?.dataset.label || S.tzLabel, city: $("#o-city").value, countdowns: $("#o-cd").value,
     sides: { news: $("#o-news").checked, forecast: $("#o-fc").checked }, newsFeed: $("#o-feed").value.trim() || DEFAULTS.newsFeed,
     links: JSON.stringify(links) === JSON.stringify(DEFAULT_LINKS) ? null : links,
+    bangs: JSON.stringify(bangs) === JSON.stringify(DEFAULT_BANGS) ? null : bangs,
+    defBang: bangs.some(b => b[0] === $("#o-defbang").value) ? $("#o-defbang").value : bangs[0][0],
   };
   if (cityChanged) store.set("startWeather2", null);
   const ok = saveSettings(); setTheme(S.theme, false); renderAll();
@@ -1169,6 +1292,17 @@ $("#gear").onclick = openOpts;
 /* ======================= novidades (changelog) ======================= */
 // [versão, data, mudanças]: a primeira é a atual. O CHANGELOG.md do repositório tem o mesmo conteúdo.
 const CHANGELOG = [
+  [
+    "2.2.0",
+    "2026-12-14",
+    [
+      "Atalhos de busca próprios: crie, edite e remova na engrenagem (Opções → Atalhos de busca), com %s no lugar do termo.",
+      "Faixa de atalhos em todos os temas: clique para usar, ou em \"+ atalho\" para criar um.",
+      "Tema home ganhou uma caixa de busca (tecla /).",
+      "Escolha qual busca é usada quando você não digita nenhum atalho.",
+      "!aw (ArchWiki) saiu dos atalhos padrão; dá para adicionar de volta na engrenagem."
+    ]
+  ],
   [
     "2.1.0",
     "2026-12-14",
@@ -1289,7 +1423,7 @@ document.addEventListener("keydown", e => {
   if (k === "n" && S.theme === "chan") { e.preventDefault(); togglePanel("chanNotes"); }
   if (e.key === "/") {
     e.preventDefault();
-    ({ retro: $(".win input"), portal: $("#portalSearch input"), chan: $(".chan header input") })[S.theme]?.focus();
+    ({ home: $(".home .hsearch input"), retro: $(".win input"), portal: $("#portalSearch input"), chan: $(".chan header input") })[S.theme]?.focus();
   }
 });
 </script>

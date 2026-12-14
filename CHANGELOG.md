@@ -2,6 +2,14 @@
 
 Todas as mudanças da startpage. A mesma lista aparece no botão de novidades, ao lado da engrenagem.
 
+## v2.2.0 (2026-12-14)
+
+- Atalhos de busca próprios: crie, edite e remova na engrenagem (Opções → Atalhos de busca), com %s no lugar do termo.
+- Faixa de atalhos em todos os temas: clique para usar, ou em "+ atalho" para criar um.
+- Tema home ganhou uma caixa de busca (tecla /).
+- Escolha qual busca é usada quando você não digita nenhum atalho.
+- !aw (ArchWiki) saiu dos atalhos padrão; dá para adicionar de volta na engrenagem.
+
 ## v2.1.0 (2026-12-14)
 
 - Botão de novidades ao lado da engrenagem, com um aviso quando há versão nova. Tecla C.

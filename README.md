@@ -11,12 +11,13 @@ Uma startpage (página inicial / nova aba) para o navegador, inspirada nas threa
 ## Recursos
 
 - **4 temas:** `home` (escuro minimalista com fundo topográfico), `retro` (janela anos 90 com efeito de monitor CRT), `portal` (portal anos 2000, escuro) e `chan` (estilo página inicial do 4chan, escuro). O ícone da aba muda junto com o tema.
-- **Busca com atalhos (bangs):** `!g` Google, `!d` DuckDuckGo, `!yt` YouTube, `!w` Wikipedia, `!gh` GitHub, `!r` Reddit, `!mal` MyAnimeList, `!wb` Wayback Machine, `!aw` ArchWiki. Digitar um endereço (`github.com`) abre o site direto.
+- **Busca com atalhos (bangs) personalizáveis:** `!g lofi` ou `lofi !g`. Vêm prontos `!d` DuckDuckGo, `!g` Google, `!yt` YouTube, `!w` Wikipedia, `!gh` GitHub, `!r` Reddit, `!mal` MyAnimeList e `!wb` Wayback Machine, e **você cria os seus** pela engrenagem. Todos os temas mostram uma faixa com os atalhos: clique num para usar, ou em **+ atalho** para criar um. Digitar um endereço (`github.com`) abre o site direto.
 - **Engrenagem de opções** (botão ⚙ no canto ou tecla `O`):
   - tema, título, seu nome (saudação) e abrir links em nova aba;
   - **imagens e fundos** de cada tema: imagens incluídas, **imagem do seu computador**, endereço/caminho, **cor sólida** ou **gradiente** (com botão para sortear um);
   - informações do tema chan: hora, hora em outra cidade, data, contagens regressivas, clima e notas;
   - colunas laterais do tema chan: **notícias tech com imagens** (qualquer feed RSS) e **previsão do tempo de 7 dias**;
+  - **atalhos de busca**: criar, editar e remover, e escolher a busca padrão;
   - links de todos os temas, editados em JSON;
   - exportar e importar as configurações (backup).
 - **Novidades:** o botão ao lado da engrenagem (ou tecla `C`) mostra o que mudou em cada versão, com uma bolinha laranja quando há versão nova. A lista completa está no [CHANGELOG.md](CHANGELOG.md).
@@ -93,6 +94,7 @@ Quase tudo se ajusta pela **engrenagem**, sem editar arquivos:
   }
   ```
   Cada chave é uma categoria. O tema retro mostra as 4 primeiras.
+- **Atalhos de busca:** em *Opções → Atalhos de busca* (ou no **+ atalho** de qualquer tema). Cada atalho tem um código (`tb`), um nome (`Tecnoblog`) e o endereço de busca com `%s` no lugar do termo (`https://tecnoblog.net/?s=%s`). Para descobrir o endereço, pesquise algo no site, copie o endereço da página de resultados e troque o termo por `%s`. Use `%r` se o site precisar do termo sem codificar (como o Wayback Machine).
 - **Imagens e fundos:** em *Opções → Imagens e fundos*, para cada lugar (imagem lateral do home, fundo e janela do retro, fundo do portal, imagem do chan). Imagens enviadas do computador ficam salvas no navegador, reduzidas para no máximo 1600 px. Você também pode colocar arquivos na pasta e usar o nome no campo *endereço ou caminho* (por exemplo, `meu-wallpaper.jpg`).
 - **Notícias:** troque o feed RSS em *Opções → Colunas laterais*. O padrão é o do Tecnoblog.
 - **Clima:** a cidade vem em branco; escolha a sua em *Opções → Informações → Cidade do clima*. A previsão de 7 dias do tema chan usa a mesma cidade.

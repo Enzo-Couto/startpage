@@ -19,6 +19,7 @@ Uma startpage (página inicial / nova aba) para o navegador, inspirada nas threa
   - colunas laterais do tema chan: **notícias tech com imagens** (qualquer feed RSS) e **previsão do tempo de 7 dias**;
   - links de todos os temas, editados em JSON;
   - exportar e importar as configurações (backup).
+- **Novidades:** o botão ao lado da engrenagem (ou tecla `C`) mostra o que mudou em cada versão, com uma bolinha laranja quando há versão nova. A lista completa está no [CHANGELOG.md](CHANGELOG.md).
 - **Fonte embutida** (Space Mono), então funciona sem internet. Só o clima e as notícias precisam de conexão.
 
 ## Como baixar
@@ -94,7 +95,7 @@ Quase tudo se ajusta pela **engrenagem**, sem editar arquivos:
   Cada chave é uma categoria. O tema retro mostra as 4 primeiras.
 - **Imagens e fundos:** em *Opções → Imagens e fundos*, para cada lugar (imagem lateral do home, fundo e janela do retro, fundo do portal, imagem do chan). Imagens enviadas do computador ficam salvas no navegador, reduzidas para no máximo 1600 px. Você também pode colocar arquivos na pasta e usar o nome no campo *endereço ou caminho* (por exemplo, `meu-wallpaper.jpg`).
 - **Notícias:** troque o feed RSS em *Opções → Colunas laterais*. O padrão é o do Tecnoblog.
-- **Clima:** escolha a cidade em *Opções → Informações*.
+- **Clima:** a cidade vem em branco; escolha a sua em *Opções → Informações → Cidade do clima*. A previsão de 7 dias do tema chan usa a mesma cidade.
 - **Abrir num tema específico:** use `index.html#home`, `#retro`, `#portal` ou `#chan` no endereço. Isso não muda o tema salvo.
 
 Para mudar os **padrões** (para quem baixar a sua versão), edite `DEFAULT_LINKS` e `DEFAULTS` no começo do `<script>` do `index.html`.
@@ -106,8 +107,9 @@ Para mudar os **padrões** (para quem baixar a sua versão), edite `DEFAULT_LINK
 | `/` | vai para a busca |
 | `T` | próximo tema |
 | `O` | abre as opções |
+| `C` | abre as novidades |
 | `N` | notas (tema chan) |
-| `Esc` | fecha as opções / limpa a busca |
+| `Esc` | fecha a janela aberta / limpa a busca |
 
 ## Seus dados e privacidade
 
@@ -126,6 +128,7 @@ index.html        a página inteira (HTML, CSS e JS, com a fonte embutida)
 fonts/OFL.txt     licença da fonte Space Mono
 firefox/          modelos de autoconfig para a nova aba do Firefox
 docs/             capturas de tela deste README
+CHANGELOG.md      o que mudou em cada versão
 ```
 
 ## Créditos

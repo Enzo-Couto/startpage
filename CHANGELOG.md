@@ -1,0 +1,37 @@
+# Changelog
+
+Todas as mudanças da startpage. A mesma lista aparece no botão de novidades, ao lado da engrenagem.
+
+## v2.1.0 (2026-12-14)
+
+- Botão de novidades ao lado da engrenagem, com um aviso quando há versão nova. Tecla C.
+- A cidade do clima vem em branco por padrão: escolha a sua na engrenagem.
+
+## v2.0.0 (2026-12-14)
+
+- Projeto open source, sob licença MIT.
+- Imagens dos temas trocadas por imagens livres, geradas por código.
+- Imagens e fundos na engrenagem: imagem do computador, endereço, cor sólida ou gradiente para cada lugar.
+- index.html#tema abre direto num tema (#home, #retro, #portal, #chan).
+- README com instruções de download e instalação, e modelos de autoconfig do Firefox.
+
+## v1.3.0 (2026-12-14)
+
+- Tema chan: coluna de notícias tech com imagens e coluna com a previsão do tempo de 7 dias.
+- Hora em outra cidade escolhida por uma lista, com a hora atual de cada cidade.
+- ChatGPT em Dev; categoria Media removida; boards do 4chan abrem a board, não o catálogo.
+
+## v1.2.0 (2026-12-11)
+
+- Novo tema chan, no estilo da página inicial do 4chan, escuro.
+- Engrenagem de opções: tema, nome, links em JSON, informações (hora, data, contagens, clima, notas) e backup.
+
+## v1.1.0 (2026-12-11)
+
+- Tema home redesenhado, com fundo topográfico.
+- Fonte Space Mono embutida: funciona sem internet.
+- Tema portal escuro e ícone da aba que muda com o tema.
+
+## v1.0.0 (2026-12-10)
+
+- Primeira versão: temas home, retro e portal, busca com atalhos (bangs).

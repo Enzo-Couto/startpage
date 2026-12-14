@@ -466,15 +466,16 @@ body[data-theme="chan"] { background: #1d1f21; }
       <h3>Informações (Stats)</h3>
       <div class="checks">
         <label><input type="checkbox" data-stat="time"> Hora</label>
-        <label><input type="checkbox" data-stat="tz"> Outro fuso</label>
+        <label><input type="checkbox" data-stat="tz"> Outra cidade</label>
         <label><input type="checkbox" data-stat="date"> Data</label>
         <label><input type="checkbox" data-stat="countdown"> Contagens</label>
         <label><input type="checkbox" data-stat="weather"> Clima</label>
         <label><input type="checkbox" data-stat="notes"> Notas pendentes</label>
       </div>
       <div class="sub">
-        <div class="r"><label for="o-tz">Fuso extra</label><input type="text" id="o-tz" placeholder="America/Sao_Paulo"></div>
-        <div class="r"><label for="o-tzlabel">Nome do fuso</label><input type="text" id="o-tzlabel" placeholder="Brasília"></div>
+        <div class="r" style="align-items:start"><label for="o-tz">Hora em outra cidade</label>
+          <div><select id="o-tz"></select>
+          <div class="hint">aparece na caixa Stats como mais uma linha em Hora, por exemplo "Tóquio: 05:58". Só aparece com "Outra cidade" marcado acima.</div></div></div>
         <div class="r"><label for="o-city">Cidade do clima</label><input type="text" id="o-city" placeholder="ex.: Porto Alegre"></div>
         <div class="r" style="align-items:start"><label for="o-cd">Contagens</label>
           <div><textarea id="o-cd" rows="3" placeholder="Ano Novo | 01-01"></textarea>
@@ -953,12 +954,32 @@ function renderAll() {
 
 /* ======================= opções (engrenagem) ======================= */
 const opts = $("#opts");
+/* fusos da lista "Hora em outra cidade" */
+const TIMEZONES = [
+  ["Brasil", [["Brasília / São Paulo / Curitiba", "America/Sao_Paulo"], ["Manaus", "America/Manaus"], ["Cuiabá", "America/Cuiaba"], ["Rio Branco", "America/Rio_Branco"], ["Fernando de Noronha", "America/Noronha"]]],
+  ["Américas", [["Buenos Aires", "America/Argentina/Buenos_Aires"], ["Santiago", "America/Santiago"], ["Lima", "America/Lima"], ["Bogotá", "America/Bogota"], ["Cidade do México", "America/Mexico_City"], ["Nova York", "America/New_York"], ["Chicago", "America/Chicago"], ["Denver", "America/Denver"], ["Los Angeles", "America/Los_Angeles"], ["Toronto", "America/Toronto"]]],
+  ["Europa e África", [["Lisboa", "Europe/Lisbon"], ["Londres", "Europe/London"], ["Madri", "Europe/Madrid"], ["Paris", "Europe/Paris"], ["Berlim", "Europe/Berlin"], ["Roma", "Europe/Rome"], ["Atenas", "Europe/Athens"], ["Moscou", "Europe/Moscow"], ["Cairo", "Africa/Cairo"], ["Joanesburgo", "Africa/Johannesburg"], ["Luanda", "Africa/Luanda"]]],
+  ["Ásia e Oceania", [["Dubai", "Asia/Dubai"], ["Índia", "Asia/Kolkata"], ["Bangkok", "Asia/Bangkok"], ["Singapura", "Asia/Singapore"], ["Hong Kong", "Asia/Hong_Kong"], ["Pequim / Xangai", "Asia/Shanghai"], ["Seul", "Asia/Seoul"], ["Tóquio", "Asia/Tokyo"], ["Sydney", "Australia/Sydney"], ["Auckland", "Pacific/Auckland"]]],
+  ["Outros", [["UTC", "UTC"]]],
+];
+function fillTzSelect() {
+  const now = new Date(), hhmm = tz => { try { return now.toLocaleTimeString("pt-BR", { timeZone: tz, hour: "2-digit", minute: "2-digit" }); } catch { return "?"; } };
+  const short = name => name.split(" / ")[0];   // nome que aparece na linha: "Brasília", "Pequim"…
+  const groups = TIMEZONES.map(([g, list]) => el("optgroup", { label: g },
+    list.map(([name, tz]) => { const o = el("option", { value: tz, textContent: `${name} (agora ${hhmm(tz)})` }); o.dataset.label = short(name); return o; })));
+  if (!TIMEZONES.some(([, l]) => l.some(([, tz]) => tz === S.tz))) {   // fuso salvo que não está na lista
+    const o = el("option", { value: S.tz, textContent: `${S.tzLabel || S.tz} (agora ${hhmm(S.tz)})` }); o.dataset.label = S.tzLabel || S.tz;
+    groups.unshift(el("optgroup", { label: "Atual" }, [o]));
+  }
+  $("#o-tz").replaceChildren(...groups);
+  $("#o-tz").value = S.tz;
+}
 function syncImgRow() { $("#o-imgrow").style.display = $("#o-image").value === "custom" ? "" : "none"; }
 function openOpts() {
   $("#o-theme").value = S.theme; $("#o-title").value = S.title; $("#o-name").value = S.name;
   $("#o-newtab").checked = S.newTab; $("#o-image").value = S.image; $("#o-imgurl").value = S.imageUrl;
   $$("[data-stat]").forEach(c => c.checked = !!S.stats[c.dataset.stat]);
-  $("#o-tz").value = S.tz; $("#o-tzlabel").value = S.tzLabel; $("#o-city").value = S.city; $("#o-cd").value = S.countdowns;
+  fillTzSelect(); $("#o-city").value = S.city; $("#o-cd").value = S.countdowns;
   $("#o-news").checked = S.sides.news; $("#o-fc").checked = S.sides.forecast; $("#o-feed").value = S.newsFeed;
   $("#o-links").value = JSON.stringify(LINKS(), null, 2).replace(/\[\n\s+("[^"]*"),\n\s+("[^"]*")\n\s+\]/g, "[$1, $2]");
   $("#o-err").textContent = ""; syncImgRow();
@@ -980,7 +1001,7 @@ $("#o-save").onclick = () => {
     theme: $("#o-theme").value, title: $("#o-title").value, name: $("#o-name").value, newTab: $("#o-newtab").checked,
     image: $("#o-image").value, imageUrl: $("#o-imgurl").value,
     stats: Object.fromEntries($$("[data-stat]").map(c => [c.dataset.stat, c.checked])),
-    tz: $("#o-tz").value.trim() || DEFAULTS.tz, tzLabel: $("#o-tzlabel").value, city: $("#o-city").value, countdowns: $("#o-cd").value,
+    tz: $("#o-tz").value || DEFAULTS.tz, tzLabel: $("#o-tz").selectedOptions[0]?.dataset.label || S.tzLabel, city: $("#o-city").value, countdowns: $("#o-cd").value,
     sides: { news: $("#o-news").checked, forecast: $("#o-fc").checked }, newsFeed: $("#o-feed").value.trim() || DEFAULTS.newsFeed,
     links: JSON.stringify(links) === JSON.stringify(DEFAULT_LINKS) ? null : links,
   };

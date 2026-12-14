@@ -212,12 +212,23 @@ body[data-theme="retro"] { background: #2a2420; overflow-x: hidden; }
   background: var(--img-retroBg, url("retro-bg.jpg")) center / cover;
   filter: blur(2px) saturate(1.05);
 }
-.retro::after { /* scanlines CRT + vinheta */
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
+/* filtro VHS: linhas de TV, vinheta, franja de cor e uma faixa de "tracking" que desce devagar.
+   html[data-vhs] = off | win (só janelas) | bg (só fundo) | both */
+.retro::after, .win::after {
+  content: ""; pointer-events: none; display: none;
   background:
-    repeating-linear-gradient(0deg, rgba(0,0,0,.13) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, transparent 0 46%, rgba(255,255,255,.06) 48%, rgba(255,255,255,.12) 50%, rgba(255,255,255,.04) 52%, transparent 54%) 0 0 / 100% 300% no-repeat,
+    repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px),
     radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45));
+  animation: vhs-track 9s linear infinite;
 }
+.retro::after { position: fixed; inset: 0; z-index: 1; }     /* abaixo da janela: só o fundo */
+.win::after { position: absolute; inset: 0; z-index: 10; box-shadow: inset 2px 0 rgba(255,0,60,.10), inset -2px 0 rgba(0,180,255,.10); }
+html[data-vhs="bg"] .retro::after, html[data-vhs="both"] .retro::after,
+html[data-vhs="win"] .win::after, html[data-vhs="both"] .win::after { display: block; }
+html[data-vhs="win"] .win, html[data-vhs="both"] .win { text-shadow: .6px 0 rgba(255,0,60,.28), -.6px 0 rgba(0,180,255,.28); }
+@keyframes vhs-track { from { background-position: 0 100%, 0 0, 0 0; } to { background-position: 0 -200%, 0 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .retro::after, .win::after { animation: none; background-position: 0 200%, 0 0, 0 0; } }
 .win {
   position: relative; z-index: 2;
   width: min(1200px, 92vw);
@@ -630,6 +641,13 @@ body[data-theme="imageboard"] { background: #1d1f21; }
           <option value="portal">portal: anos 2000, escuro</option>
           <option value="imageboard">imageboard: estilo imageboard, escuro</option>
         </select></div>
+      <div class="r"><label for="o-vhs">Filtro VHS (tema retro)</label>
+        <select id="o-vhs">
+          <option value="both">nas janelas e no fundo</option>
+          <option value="win">só nas janelas</option>
+          <option value="bg">só no fundo</option>
+          <option value="off">desligado</option>
+        </select></div>
       <div class="r"><label for="o-title">Título (tema imageboard)</label><input type="text" id="o-title" placeholder="startpage"></div>
       <div class="r"><label for="o-name">Seu nome</label><input type="text" id="o-name" placeholder="vazio = sem saudação"></div>
       <div class="r"><label for="o-newtab">Abrir links em nova aba</label><span><input type="checkbox" id="o-newtab"></span></div>
@@ -726,7 +744,7 @@ const DEFAULTS = {
   stats: { time: true, tz: false, date: true, countdown: true, weather: true, notes: false },
   sides: { news: true, forecast: true },
   newsFeed: "https://tecnoblog.net/feed/",
-  bangs: null, defBang: "d", checkUpdates: true,
+  bangs: null, defBang: "d", checkUpdates: true, vhs: "both",
   tz: "America/Sao_Paulo", tzLabel: "Brasília", city: "",
   countdowns: "Ano Novo | 01-01\nNatal | 12-25",
   links: null,
@@ -1222,6 +1240,9 @@ function slotCss(d) {
   if (d.mode.startsWith("builtin:")) return cssUrl(d.mode.slice(8));
   return null;   // padrão: o CSS usa a imagem original do tema
 }
+function applyVhs(v = S.vhs) { document.documentElement.dataset.vhs = ["off", "win", "bg", "both"].includes(v) ? v : "both"; }
+// prévia ao vivo enquanto escolhe (Cancelar volta ao salvo)
+$("#o-vhs").addEventListener("change", e => applyVhs(e.target.value));
 function applyImages() {
   const root = document.documentElement;
   for (const { id } of SLOTS) {
@@ -1336,7 +1357,7 @@ function renderBangs() {
       ...part.map(([k, n]) => el("div", {}, [el("kbd", { textContent: "!" + k }), " " + n]))])));
 }
 function renderAll() {
-  renderHome(); renderRetro(); renderPortal(); renderChan(); renderBangs(); applyImages(); applyNewTab(); tick();
+  renderHome(); renderRetro(); renderPortal(); renderChan(); renderBangs(); applyImages(); applyVhs(); applyNewTab(); tick();
   const side = S.sides.news || S.sides.forecast;
   $(".home .wrap").classList.toggle("news-on", side); $("#homeSide").hidden = !side;
   $("#homeNewsBox").hidden = !S.sides.news; $("#homeFcBox").hidden = !S.sides.forecast;
@@ -1412,7 +1433,7 @@ function openOpts(section) {
   fillTzSelect(); $("#o-city").value = S.city; $("#o-cd").value = S.countdowns;
   $("#o-news").checked = S.sides.news; $("#o-fc").checked = S.sides.forecast; $("#o-feed").value = S.newsFeed;
   $("#o-links").value = JSON.stringify(LINKS(), null, 2).replace(/\[\n\s+("[^"]*"),\n\s+("[^"]*")\n\s+\]/g, "[$1, $2]");
-  $("#o-upd").checked = S.checkUpdates; fillBangs(BANGS()); $("#o-defbang").value = BANGS().some(b => b[0] === S.defBang) ? S.defBang : $("#o-defbang").value;
+  $("#o-upd").checked = S.checkUpdates; $("#o-vhs").value = S.vhs; fillBangs(BANGS()); $("#o-defbang").value = BANGS().some(b => b[0] === S.defBang) ? S.defBang : $("#o-defbang").value;
   $("#o-err").textContent = "";
   opts.classList.add("open");
   if (section === "bangs") {
@@ -1420,7 +1441,7 @@ function openOpts(section) {
     const r = bangRow(); $("#o-bangs").append(r); r.querySelector("input").focus();
   } else $("#o-theme").focus();
 }
-const closeOpts = () => opts.classList.remove("open");
+const closeOpts = () => { opts.classList.remove("open"); applyVhs(); };
 $("#o-theme").addEventListener("change", e => setTheme(e.target.value, false)); // pré-visualiza
 $$("[data-close]").forEach(b => b.onclick = () => { setTheme(S.theme, false); closeOpts(); });
 opts.addEventListener("mousedown", e => { if (e.target === opts) { setTheme(S.theme, false); closeOpts(); } });
@@ -1440,7 +1461,7 @@ $("#o-save").onclick = () => {
     sides: { news: $("#o-news").checked, forecast: $("#o-fc").checked }, newsFeed: $("#o-feed").value.trim() || DEFAULTS.newsFeed,
     links: JSON.stringify(links) === JSON.stringify(DEFAULT_LINKS) ? null : links,
     bangs: JSON.stringify(bangs) === JSON.stringify(DEFAULT_BANGS) ? null : bangs,
-    checkUpdates: $("#o-upd").checked,
+    checkUpdates: $("#o-upd").checked, vhs: $("#o-vhs").value,
     defBang: bangs.some(b => b[0] === $("#o-defbang").value) ? $("#o-defbang").value : bangs[0][0],
   };
   if (cityChanged) store.set("startWeather2", null);
@@ -1461,6 +1482,7 @@ const CHANGELOG = [
       "O tema \"chan\" agora se chama \"imageboard\". O endereço index.html#chan continua funcionando.",
       "Notícias tech e previsão do tempo também nos temas home, retro e portal (liga e desliga na engrenagem).",
       "Tema portal reorganizado em 3 colunas alinhadas: buscas, links e relógio/clima/notícias.",
+      "Tema retro: filtro VHS nas janelas e no fundo, só nas janelas, só no fundo ou desligado (na engrenagem).",
       "Aviso quando sai uma versão nova, com botão para baixar o ZIP num clique e ver o que mudou.",
       "Botão \"Procurar atualização\" na janela de novidades, e opção para desligar o aviso."
     ]

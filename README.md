@@ -10,7 +10,7 @@ Uma startpage (página inicial / nova aba) para o navegador, inspirada nas threa
 
 ## Recursos
 
-- **4 temas:** `home` (escuro minimalista com fundo topográfico), `retro` (janela anos 90 com efeito de monitor CRT), `portal` (portal anos 2000, escuro) e `imageboard` (estilo página inicial de imageboard, escuro). O ícone da aba muda junto com o tema.
+- **4 temas:** `home` (escuro minimalista com fundo topográfico), `retro` (janela anos 90 com filtro VHS, que pode ficar nas janelas, no fundo, nos dois ou desligado), `portal` (portal anos 2000, escuro) e `imageboard` (estilo página inicial de imageboard, escuro). O ícone da aba muda junto com o tema.
 - **Busca com atalhos (bangs) personalizáveis:** `!g lofi` ou `lofi !g`. Vêm prontos `!d` DuckDuckGo, `!g` Google, `!yt` YouTube, `!w` Wikipedia, `!gh` GitHub, `!r` Reddit, `!mal` MyAnimeList e `!wb` Wayback Machine, e **você cria os seus** pela engrenagem. Todos os temas mostram uma faixa com os atalhos: clique num para usar, ou em **+ atalho** para criar um. Digitar um endereço (`github.com`) abre o site direto.
 - **Engrenagem de opções** (botão ⚙ no canto ou tecla `O`):
   - tema, título, seu nome (saudação) e abrir links em nova aba;

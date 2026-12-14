@@ -7,6 +7,7 @@ Todas as mudanças da startpage. A mesma lista aparece no botão de novidades, a
 - O tema "chan" agora se chama "imageboard". O endereço index.html#chan continua funcionando.
 - Notícias tech e previsão do tempo também nos temas home, retro e portal (liga e desliga na engrenagem).
 - Tema portal reorganizado em 3 colunas alinhadas: buscas, links e relógio/clima/notícias.
+- Tema retro: filtro VHS nas janelas e no fundo, só nas janelas, só no fundo ou desligado (na engrenagem).
 - Aviso quando sai uma versão nova, com botão para baixar o ZIP num clique e ver o que mudou.
 - Botão "Procurar atualização" na janela de novidades, e opção para desligar o aviso.
 

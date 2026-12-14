@@ -2,6 +2,13 @@
 
 Todas as mudanças da startpage. A mesma lista aparece no botão de novidades, ao lado da engrenagem.
 
+## v2.3.0 (2026-12-14)
+
+- O tema "chan" agora se chama "imageboard". O endereço index.html#chan continua funcionando.
+- Notícias tech também nos temas home, retro e portal (liga e desliga na engrenagem).
+- Aviso quando sai uma versão nova, com botão para baixar o ZIP num clique e ver o que mudou.
+- Botão "Procurar atualização" na janela de novidades, e opção para desligar o aviso.
+
 ## v2.2.0 (2026-12-14)
 
 - Atalhos de busca próprios: crie, edite e remova na engrenagem (Opções → Atalhos de busca), com %s no lugar do termo.

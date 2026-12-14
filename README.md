@@ -5,21 +5,22 @@ Uma startpage (página inicial / nova aba) para o navegador, inspirada nas threa
 | home | retro |
 |---|---|
 | ![tema home](docs/home.png) | ![tema retro](docs/retro.png) |
-| **portal** | **chan** |
-| ![tema portal](docs/portal.png) | ![tema chan](docs/chan.png) |
+| **portal** | **imageboard** |
+| ![tema portal](docs/portal.png) | ![tema imageboard](docs/imageboard.png) |
 
 ## Recursos
 
-- **4 temas:** `home` (escuro minimalista com fundo topográfico), `retro` (janela anos 90 com efeito de monitor CRT), `portal` (portal anos 2000, escuro) e `chan` (estilo página inicial do 4chan, escuro). O ícone da aba muda junto com o tema.
+- **4 temas:** `home` (escuro minimalista com fundo topográfico), `retro` (janela anos 90 com efeito de monitor CRT), `portal` (portal anos 2000, escuro) e `imageboard` (estilo página inicial de imageboard, escuro). O ícone da aba muda junto com o tema.
 - **Busca com atalhos (bangs) personalizáveis:** `!g lofi` ou `lofi !g`. Vêm prontos `!d` DuckDuckGo, `!g` Google, `!yt` YouTube, `!w` Wikipedia, `!gh` GitHub, `!r` Reddit, `!mal` MyAnimeList e `!wb` Wayback Machine, e **você cria os seus** pela engrenagem. Todos os temas mostram uma faixa com os atalhos: clique num para usar, ou em **+ atalho** para criar um. Digitar um endereço (`github.com`) abre o site direto.
 - **Engrenagem de opções** (botão ⚙ no canto ou tecla `O`):
   - tema, título, seu nome (saudação) e abrir links em nova aba;
   - **imagens e fundos** de cada tema: imagens incluídas, **imagem do seu computador**, endereço/caminho, **cor sólida** ou **gradiente** (com botão para sortear um);
-  - informações do tema chan: hora, hora em outra cidade, data, contagens regressivas, clima e notas;
-  - colunas laterais do tema chan: **notícias tech com imagens** (qualquer feed RSS) e **previsão do tempo de 7 dias**;
+  - informações do tema imageboard: hora, hora em outra cidade, data, contagens regressivas, clima e notas;
+  - **notícias tech com imagens** (qualquer feed RSS) em todos os temas, e **previsão do tempo de 7 dias** no tema imageboard;
   - **atalhos de busca**: criar, editar e remover, e escolher a busca padrão;
   - links de todos os temas, editados em JSON;
   - exportar e importar as configurações (backup).
+- **Aviso de versão nova:** quando sai uma versão, aparece um aviso com o botão **Baixar**, que baixa o ZIP num clique, e **O que mudou**. Veja [Como atualizar](#como-atualizar).
 - **Novidades:** o botão ao lado da engrenagem (ou tecla `C`) mostra o que mudou em cada versão, com uma bolinha laranja quando há versão nova. A lista completa está no [CHANGELOG.md](CHANGELOG.md).
 - **Fonte embutida** (Space Mono), então funciona sem internet. Só o clima e as notícias precisam de conexão.
 
@@ -43,6 +44,18 @@ gh repo clone Enzo-Couto/startpage
 ```
 
 Para testar, é só abrir o `index.html` com dois cliques.
+
+## Como atualizar
+
+A startpage avisa sozinha quando sai uma versão nova (dá para desligar em *Opções → Atualizações e backup*). Também dá para procurar na mão, no botão de novidades → **Procurar atualização**.
+
+1. Clique em **Baixar** no aviso. O ZIP da versão nova é baixado.
+2. Abra o ZIP e copie os arquivos de dentro da pasta `startpage-main` para a pasta da sua startpage, substituindo os antigos. O aviso mostra qual é a sua pasta.
+3. Recarregue a página.
+
+Suas configurações, notas e imagens não se perdem, porque ficam salvas no navegador, não nos arquivos. Se você baixou com git, basta rodar `git pull` na pasta.
+
+Uma página aberta direto do disco não pode trocar os próprios arquivos, por isso o passo 2 é manual.
 
 ## Como usar no navegador
 
@@ -95,10 +108,10 @@ Quase tudo se ajusta pela **engrenagem**, sem editar arquivos:
   ```
   Cada chave é uma categoria. O tema retro mostra as 4 primeiras.
 - **Atalhos de busca:** em *Opções → Atalhos de busca* (ou no **+ atalho** de qualquer tema). Cada atalho tem um código (`tb`), um nome (`Tecnoblog`) e o endereço de busca com `%s` no lugar do termo (`https://tecnoblog.net/?s=%s`). Para descobrir o endereço, pesquise algo no site, copie o endereço da página de resultados e troque o termo por `%s`. Use `%r` se o site precisar do termo sem codificar (como o Wayback Machine).
-- **Imagens e fundos:** em *Opções → Imagens e fundos*, para cada lugar (imagem lateral do home, fundo e janela do retro, fundo do portal, imagem do chan). Imagens enviadas do computador ficam salvas no navegador, reduzidas para no máximo 1600 px. Você também pode colocar arquivos na pasta e usar o nome no campo *endereço ou caminho* (por exemplo, `meu-wallpaper.jpg`).
-- **Notícias:** troque o feed RSS em *Opções → Colunas laterais*. O padrão é o do Tecnoblog.
-- **Clima:** a cidade vem em branco; escolha a sua em *Opções → Informações → Cidade do clima*. A previsão de 7 dias do tema chan usa a mesma cidade.
-- **Abrir num tema específico:** use `index.html#home`, `#retro`, `#portal` ou `#chan` no endereço. Isso não muda o tema salvo.
+- **Imagens e fundos:** em *Opções → Imagens e fundos*, para cada lugar (imagem lateral do home, fundo e janela do retro, fundo do portal, imagem do imageboard). Imagens enviadas do computador ficam salvas no navegador, reduzidas para no máximo 1600 px. Você também pode colocar arquivos na pasta e usar o nome no campo *endereço ou caminho* (por exemplo, `meu-wallpaper.jpg`).
+- **Notícias:** aparecem em todos os temas. Troque o feed RSS ou desligue em *Opções → Notícias e previsão*. O padrão é o do Tecnoblog.
+- **Clima:** a cidade vem em branco; escolha a sua em *Opções → Informações → Cidade do clima*. A previsão de 7 dias do tema imageboard usa a mesma cidade.
+- **Abrir num tema específico:** use `index.html#home`, `#retro`, `#portal` ou `#imageboard` no endereço. Isso não muda o tema salvo.
 
 Para mudar os **padrões** (para quem baixar a sua versão), edite `DEFAULT_LINKS` e `DEFAULTS` no começo do `<script>` do `index.html`.
 
@@ -110,7 +123,7 @@ Para mudar os **padrões** (para quem baixar a sua versão), edite `DEFAULT_LINK
 | `T` | próximo tema |
 | `O` | abre as opções |
 | `C` | abre as novidades |
-| `N` | notas (tema chan) |
+| `N` | notas (tema imageboard) |
 | `Esc` | fecha a janela aberta / limpa a busca |
 
 ## Seus dados e privacidade
@@ -119,8 +132,9 @@ Para mudar os **padrões** (para quem baixar a sua versão), edite `DEFAULT_LINK
 - A página só acessa a internet para:
   - **clima:** [Open-Meteo](https://open-meteo.com) (gratuita, sem conta); a cidade é enviada para buscar a previsão;
   - **notícias:** [rss2json.com](https://rss2json.com), que converte o feed RSS (os sites não deixam uma página local ler o feed direto); só o endereço do feed é enviado;
+  - **atualizações:** o arquivo [`version.json`](version.json) deste repositório, em `raw.githubusercontent.com`, no máximo a cada 6 horas; nada seu é enviado;
   - as imagens das notícias e os links que você clicar.
-- Desligar o clima e as notícias na engrenagem deixa a página 100% offline.
+- Desligar o clima, as notícias e o aviso de atualização na engrenagem deixa a página 100% offline.
 
 ## Estrutura
 
@@ -131,11 +145,21 @@ fonts/OFL.txt     licença da fonte Space Mono
 firefox/          modelos de autoconfig para a nova aba do Firefox
 docs/             capturas de tela deste README
 CHANGELOG.md      o que mudou em cada versão
+version.json      versão atual, lida pelo aviso de atualização
+scripts/          release.py: gera version.json e CHANGELOG.md a partir do index.html
 ```
+
+## Lançando uma versão (para quem mantém)
+
+1. Acrescente a versão nova no topo de `const CHANGELOG = [...]` no `index.html`.
+2. Rode `python scripts/release.py`, que atualiza o `version.json` e o `CHANGELOG.md`.
+3. Faça o commit e o push. Quem usa a startpage vê o aviso na próxima vez que ela consultar o GitHub.
+
+Num fork, troque `REPO` (perto de `UPDATE_URL`, no `index.html`) pelo seu `usuário/repositório`.
 
 ## Créditos
 
-- Visual do tema **chan** inspirado em [olbaplegal/startpage](https://github.com/olbaplegal/startpage) e na página inicial do 4chan.
+- Visual do tema **imageboard** inspirado em [olbaplegal/startpage](https://github.com/olbaplegal/startpage) e na página inicial do 4chan.
 - Fonte [Space Mono](https://github.com/googlefonts/spacemono), SIL Open Font License 1.1 ([`fonts/OFL.txt`](fonts/OFL.txt)).
 - `retro-side.jpg`: recorte de *Belshazzar's Feast* (1820), de John Martin, obra em domínio público.
 - `home-side.jpg`, `retro-bg.jpg` e `portal-bg.jpg`: geradas por código para este projeto, sob a mesma licença MIT.

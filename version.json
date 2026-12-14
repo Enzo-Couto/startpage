@@ -1,0 +1,79 @@
+{
+  "version": "2.3.0",
+  "date": "2026-12-14",
+  "changelog": [
+    [
+      "2.3.0",
+      "2026-12-14",
+      [
+        "O tema \"chan\" agora se chama \"imageboard\". O endereço index.html#chan continua funcionando.",
+        "Notícias tech também nos temas home, retro e portal (liga e desliga na engrenagem).",
+        "Aviso quando sai uma versão nova, com botão para baixar o ZIP num clique e ver o que mudou.",
+        "Botão \"Procurar atualização\" na janela de novidades, e opção para desligar o aviso."
+      ]
+    ],
+    [
+      "2.2.0",
+      "2026-12-14",
+      [
+        "Atalhos de busca próprios: crie, edite e remova na engrenagem (Opções → Atalhos de busca), com %s no lugar do termo.",
+        "Faixa de atalhos em todos os temas: clique para usar, ou em \"+ atalho\" para criar um.",
+        "Tema home ganhou uma caixa de busca (tecla /).",
+        "Escolha qual busca é usada quando você não digita nenhum atalho.",
+        "!aw (ArchWiki) saiu dos atalhos padrão; dá para adicionar de volta na engrenagem."
+      ]
+    ],
+    [
+      "2.1.0",
+      "2026-12-14",
+      [
+        "Botão de novidades ao lado da engrenagem, com um aviso quando há versão nova. Tecla C.",
+        "A cidade do clima vem em branco por padrão: escolha a sua na engrenagem."
+      ]
+    ],
+    [
+      "2.0.0",
+      "2026-12-14",
+      [
+        "Projeto open source, sob licença MIT.",
+        "Imagens dos temas trocadas por imagens livres, geradas por código.",
+        "Imagens e fundos na engrenagem: imagem do computador, endereço, cor sólida ou gradiente para cada lugar.",
+        "index.html#tema abre direto num tema (#home, #retro, #portal, #chan).",
+        "README com instruções de download e instalação, e modelos de autoconfig do Firefox."
+      ]
+    ],
+    [
+      "1.3.0",
+      "2026-12-14",
+      [
+        "Tema chan: coluna de notícias tech com imagens e coluna com a previsão do tempo de 7 dias.",
+        "Hora em outra cidade escolhida por uma lista, com a hora atual de cada cidade.",
+        "ChatGPT em Dev; categoria Media removida; boards do 4chan abrem a board, não o catálogo."
+      ]
+    ],
+    [
+      "1.2.0",
+      "2026-12-11",
+      [
+        "Novo tema chan, no estilo da página inicial do 4chan, escuro.",
+        "Engrenagem de opções: tema, nome, links em JSON, informações (hora, data, contagens, clima, notas) e backup."
+      ]
+    ],
+    [
+      "1.1.0",
+      "2026-12-11",
+      [
+        "Tema home redesenhado, com fundo topográfico.",
+        "Fonte Space Mono embutida: funciona sem internet.",
+        "Tema portal escuro e ícone da aba que muda com o tema."
+      ]
+    ],
+    [
+      "1.0.0",
+      "2026-12-10",
+      [
+        "Primeira versão: temas home, retro e portal, busca com atalhos (bangs)."
+      ]
+    ]
+  ]
+}

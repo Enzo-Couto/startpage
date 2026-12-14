@@ -1,7 +1,15 @@
 {
-  "version": "2.3.0",
+  "version": "2.3.1",
   "date": "2026-12-14",
   "changelog": [
+    [
+      "2.3.1",
+      "2026-12-14",
+      [
+        "Quantidade de notícias proporcional ao layout de cada tema, e um limite por tema na engrenagem (Notícias e previsão).",
+        "Reúne os ajustes da 2.3.0 publicados depois do lançamento: nome Tabux, previsão em todos os temas, laterais no retro e no portal e filtro VHS mais limpo."
+      ]
+    ],
     [
       "2.3.0",
       "2026-12-14",

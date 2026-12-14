@@ -2,6 +2,11 @@
 
 Todas as mudanças do Tabux. A mesma lista aparece no botão de novidades, ao lado da engrenagem.
 
+## v2.3.1 (2026-12-14)
+
+- Quantidade de notícias proporcional ao layout de cada tema, e um limite por tema na engrenagem (Notícias e previsão).
+- Reúne os ajustes da 2.3.0 publicados depois do lançamento: nome Tabux, previsão em todos os temas, laterais no retro e no portal e filtro VHS mais limpo.
+
 ## v2.3.0 (2026-12-14)
 
 - O tema "chan" agora se chama "imageboard". O endereço index.html#chan continua funcionando.

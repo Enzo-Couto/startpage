@@ -124,6 +124,9 @@ body[data-theme="imageboard"] .theme.imageboard { display: block; }
 #opts input[type=color] { width: 34px; height: 26px; padding: 0 2px; border: 1px solid #444; background: #282a2e; cursor: pointer; }
 #opts input[type=range] { width: 90px; accent-color: #81a2be; }
 #o-bangsec { scroll-margin-top: 40px; }
+#opts .nmax { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+#opts .nmax label { display: flex; gap: 5px; align-items: center; }
+#opts .nmax select { width: auto; }
 #opts .bk { display: grid; grid-template-columns: 74px 150px 1fr 26px; gap: 4px 6px; align-items: center; margin-bottom: 4px; }
 #opts .bk.h { color: #7d8085; font-size: 11px; margin-bottom: 2px; }
 #opts .bk .x { background: none; border: 1px solid #444; color: #cc6666; cursor: pointer; height: 24px; }
@@ -717,6 +720,13 @@ body[data-theme="imageboard"] { background: #1d1f21; }
       </div>
       <div class="sub">
         <div class="r"><label for="o-feed">Feed RSS das notícias</label><input type="text" id="o-feed" placeholder="https://tecnoblog.net/feed/"></div>
+        <div class="r"><label>Quantidade de notícias</label>
+          <div class="nmax">
+            <label>home <select data-nmax="home"></select></label>
+            <label>retro <select data-nmax="retro"></select></label>
+            <label>portal <select data-nmax="portal"></select></label>
+            <label>imageboard <select data-nmax="imageboard"></select></label>
+          </div></div>
       </div>
       <div class="hint">As notícias passam pelo rss2json.com (gratuito), porque os sites não deixam uma página local ler o feed direto. Só o endereço do feed é enviado. A previsão usa a cidade do clima.</div>
     </section>
@@ -771,6 +781,7 @@ const DEFAULTS = {
   imgs: {},   // imagens/fundos por lugar: veja SLOTS
   stats: { time: true, tz: false, date: true, countdown: true, weather: true, notes: false },
   sides: { news: true, forecast: true },
+  newsMax: { home: 0, retro: 0, portal: 0, imageboard: 0 },
   newsFeed: "https://tecnoblog.net/feed/",
   bangs: null, defBang: "d", checkUpdates: true, vhs: "both", portalSide: "center", retroSide: "bottom",
   tz: "America/Sao_Paulo", tzLabel: "Brasília", city: "",
@@ -844,7 +855,7 @@ function migrate(s) {
 function loadSettings() {
   const s = migrate(store.get("startSettings", {}));
   const old = store.get("startTheme", null) ?? (() => { try { return localStorage.getItem("startTheme"); } catch { return null; } })();
-  const out = { ...DEFAULTS, ...s, stats: { ...DEFAULTS.stats, ...(s.stats || {}) }, sides: { ...DEFAULTS.sides, ...(s.sides || {}) } };
+  const out = { ...DEFAULTS, ...s, stats: { ...DEFAULTS.stats, ...(s.stats || {}) }, sides: { ...DEFAULTS.sides, ...(s.sides || {}) }, newsMax: { ...DEFAULTS.newsMax, ...(s.newsMax || {}) } };
   if (!s.theme && THEMES.includes(old)) out.theme = old;
   if (!THEMES.includes(out.theme)) out.theme = "home";
   return out;
@@ -1165,11 +1176,19 @@ async function loadNews() {
   applyNewTab();
 }
 // onde as notícias aparecem em cada tema, e quantas
+// automático: quantas cabem bem em cada tema, conforme a posição e se a previsão está junto
+const NEWS_AUTO = {
+  imageboard: () => 8,
+  home: () => S.sides.forecast ? 4 : 6,
+  retro: () => S.retroSide === "sides" ? 4 : 5,
+  portal: () => S.portalSide === "sides" ? 6 : (S.sides.forecast ? 4 : 5),
+};
+const newsCount = t => { const n = +((S.newsMax || {})[t]) || 0; return n > 0 ? Math.min(n, 10) : NEWS_AUTO[t](); };
 const NEWS_TARGETS = () => [
-  { list: $("#newsList"), src: $("#newsSrc"), n: 10, big: true },     // imageboard
-  { list: $("#homeNews"), src: $("#homeNewsSrc"), n: S.sides.forecast ? 4 : 6 },             // home
-  { list: $("#retroNews"), src: $("#retroNewsSrc"), n: 5 },           // retro
-  { list: $("#portalNews"), n: 6 },                                   // portal
+  { list: $("#newsList"), src: $("#newsSrc"), n: newsCount("imageboard"), big: true },
+  { list: $("#homeNews"), src: $("#homeNewsSrc"), n: newsCount("home") },
+  { list: $("#retroNews"), src: $("#retroNewsSrc"), n: newsCount("retro") },
+  { list: $("#portalNews"), n: newsCount("portal") },
 ];
 function newsItem(it, big) {
   {
@@ -1484,6 +1503,12 @@ function openOpts(section) {
   $$("[data-stat]").forEach(c => c.checked = !!S.stats[c.dataset.stat]);
   fillTzSelect(); $("#o-city").value = S.city; $("#o-cd").value = S.countdowns;
   $("#o-news").checked = S.sides.news; $("#o-fc").checked = S.sides.forecast; $("#o-feed").value = S.newsFeed;
+  $$("[data-nmax]").forEach(sel => {
+    const t = sel.dataset.nmax;
+    sel.replaceChildren(el("option", { value: "0", textContent: `automático (${NEWS_AUTO[t]()})` }),
+      ...Array.from({ length: 10 }, (_, i) => el("option", { value: String(i + 1), textContent: String(i + 1) })));
+    sel.value = String((S.newsMax || {})[t] || 0);
+  });
   $("#o-links").value = JSON.stringify(LINKS(), null, 2).replace(/\[\n\s+("[^"]*"),\n\s+("[^"]*")\n\s+\]/g, "[$1, $2]");
   $("#o-upd").checked = S.checkUpdates; $("#o-vhs").value = S.vhs; $("#o-portalside").value = S.portalSide; $("#o-retroside").value = S.retroSide; fillBangs(BANGS()); $("#o-defbang").value = BANGS().some(b => b[0] === S.defBang) ? S.defBang : $("#o-defbang").value;
   $("#o-err").textContent = "";
@@ -1511,6 +1536,7 @@ $("#o-save").onclick = () => {
     stats: Object.fromEntries($$("[data-stat]").map(c => [c.dataset.stat, c.checked])),
     tz: $("#o-tz").value || DEFAULTS.tz, tzLabel: $("#o-tz").selectedOptions[0]?.dataset.label || S.tzLabel, city: $("#o-city").value, countdowns: $("#o-cd").value,
     sides: { news: $("#o-news").checked, forecast: $("#o-fc").checked }, newsFeed: $("#o-feed").value.trim() || DEFAULTS.newsFeed,
+    newsMax: Object.fromEntries($$("[data-nmax]").map(sel => [sel.dataset.nmax, +sel.value || 0])),
     links: JSON.stringify(links) === JSON.stringify(DEFAULT_LINKS) ? null : links,
     bangs: JSON.stringify(bangs) === JSON.stringify(DEFAULT_BANGS) ? null : bangs,
     checkUpdates: $("#o-upd").checked, vhs: $("#o-vhs").value, portalSide: $("#o-portalside").value, retroSide: $("#o-retroside").value,
@@ -1527,6 +1553,14 @@ $("#gear").onclick = openOpts;
 /* ======================= novidades (changelog) ======================= */
 // [versão, data, mudanças]: a primeira é a atual. O CHANGELOG.md do repositório tem o mesmo conteúdo.
 const CHANGELOG = [
+  [
+    "2.3.1",
+    "2026-12-14",
+    [
+      "Quantidade de notícias proporcional ao layout de cada tema, e um limite por tema na engrenagem (Notícias e previsão).",
+      "Reúne os ajustes da 2.3.0 publicados depois do lançamento: nome Tabux, previsão em todos os temas, laterais no retro e no portal e filtro VHS mais limpo."
+    ]
+  ],
   [
     "2.3.0",
     "2026-12-14",
@@ -1699,7 +1733,7 @@ $("#importFile").addEventListener("change", async e => {
     if (!data || !data.settings) throw new Error("arquivo não é um backup do Tabux");
     if (data.settings.links) { const err = validLinks(data.settings.links); if (err) throw new Error(err); }
     const imp = migrate({ ...data.settings });
-    S = { ...DEFAULTS, ...imp, stats: { ...DEFAULTS.stats, ...(imp.stats || {}) }, sides: { ...DEFAULTS.sides, ...(imp.sides || {}) } };
+    S = { ...DEFAULTS, ...imp, stats: { ...DEFAULTS.stats, ...(imp.stats || {}) }, sides: { ...DEFAULTS.sides, ...(imp.sides || {}) }, newsMax: { ...DEFAULTS.newsMax, ...(imp.newsMax || {}) } };
     if (!THEMES.includes(S.theme)) S.theme = "home";
     if (typeof data.notes === "string") { notes.value = data.notes; store.set("startNotes", notes.value); }
     store.set("startWeather2", null); saveSettings(); setTheme(S.theme); renderAll();

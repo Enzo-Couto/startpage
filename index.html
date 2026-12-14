@@ -282,6 +282,39 @@ body[data-theme="chan"] { background: #1d1f21; }
 .chan .foot { text-align: center; margin-top: 26px; font-size: 11px; color: #7d8085; }
 .chan .foot a { color: #81a2be; text-decoration: underline; cursor: pointer; }
 .chan [hidden] { display: none !important; }
+.chan .layout { display: grid; grid-template-columns: 270px minmax(0, 750px) 210px; gap: 14px; justify-content: center; padding: 0 14px; align-items: start; }
+.chan .layout .wrap { width: auto; margin: 0; }
+.chan .side-col { position: sticky; top: 14px; margin-top: 62px; max-height: calc(100vh - 28px); overflow: auto; scrollbar-width: thin; scrollbar-color: #444 transparent; }
+.chan .side-col .cbox { margin-top: 0; }
+.chan .side-col .src { color: #7d8085; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chan .dim { color: #7d8085; }
+.chan .news { display: grid; grid-template-columns: 74px 1fr; gap: 7px; padding: 6px 0; border-bottom: 1px dashed #333; color: #c5c8c6; }
+.chan .news:last-child { border-bottom: 0; }
+.chan .news img { width: 74px; height: 46px; object-fit: cover; background: #282a2e; border: 1px solid #333; }
+.chan .news.big { grid-template-columns: 1fr; }
+.chan .news.big img { width: 100%; height: 132px; }
+.chan .news .tt { color: #81a2be; line-height: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.chan .news.big .tt { font-weight: bold; -webkit-line-clamp: 4; }
+.chan .news:hover .tt { color: #5f89ac; }
+.chan .news .ago { color: #7d8085; font-size: 11px; margin-top: 2px; }
+.chan .news.noimg { grid-template-columns: 1fr; }
+.chan .fc { display: grid; gap: 6px; }
+.chan .day {
+  display: grid; grid-template-columns: 1fr 34px; grid-template-rows: auto auto; align-items: center;
+  background: #282a2e; border: 1px solid #3a3d42; padding: 6px 8px; column-gap: 6px;
+}
+.chan .day.today { border-color: #81a2be; }
+.chan .day .dn { font-weight: bold; text-transform: capitalize; }
+.chan .day .dn small { font-weight: normal; color: #7d8085; margin-left: 4px; }
+.chan .day svg { grid-row: 1 / 3; grid-column: 2; width: 34px; height: 34px; }
+.chan .day .tp b { color: #f0c674; } .chan .day .tp span { color: #81a2be; }
+.chan .day .rn { grid-column: 1 / -1; font-size: 11px; color: #7d8085; margin-top: 2px; }
+@media (max-width: 1280px) { .chan .layout { grid-template-columns: 230px minmax(0, 750px) 180px; gap: 10px; } }
+@media (max-width: 1150px) {
+  .chan .layout { grid-template-columns: minmax(0, 750px); }
+  .chan .side-col { position: static; margin-top: 7px; max-height: none; order: 2; }
+  .chan .fc { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
 </style>
 </head>
 <body data-theme="home">
@@ -339,6 +372,13 @@ body[data-theme="chan"] { background: #1d1f21; }
 
 <!-- ============ CHAN ============ -->
 <section class="theme chan">
+  <div class="layout">
+  <aside class="side-col" id="newsCol">
+    <div class="cbox">
+      <header><h2>Notícias tech</h2><span class="src" id="newsSrc"></span></header>
+      <div class="body" id="newsList"><div class="dim">carregando…</div></div>
+    </div>
+  </aside>
   <div class="wrap">
     <h1 id="chanTitle">startpage</h1>
     <div class="greet" id="chanGreet"></div>
@@ -380,6 +420,13 @@ body[data-theme="chan"] { background: #1d1f21; }
       <button type="button" id="chanOpts">Opções</button>
     </nav>
     <div class="foot"><a data-act="export">Exportar</a> • <a data-act="import">Importar</a></div>
+  </div>
+  <aside class="side-col" id="fcCol">
+    <div class="cbox">
+      <header><h2>Previsão</h2><span class="src" id="fcCity"></span></header>
+      <div class="body fc" id="fcList"><div class="dim">carregando…</div></div>
+    </div>
+  </aside>
   </div>
 </section>
 
@@ -437,6 +484,18 @@ body[data-theme="chan"] { background: #1d1f21; }
     </section>
 
     <section>
+      <h3>Colunas laterais (tema chan)</h3>
+      <div class="checks">
+        <label><input type="checkbox" id="o-news"> Notícias tech</label>
+        <label><input type="checkbox" id="o-fc"> Previsão do tempo</label>
+      </div>
+      <div class="sub">
+        <div class="r"><label for="o-feed">Feed RSS das notícias</label><input type="text" id="o-feed" placeholder="https://tecnoblog.net/feed/"></div>
+      </div>
+      <div class="hint">As notícias passam pelo rss2json.com (gratuito), porque os sites não deixam uma página local ler o feed direto. Só o endereço do feed é enviado. A previsão usa a cidade do clima.</div>
+    </section>
+
+    <section>
       <h3>Links</h3>
       <textarea id="o-links" rows="12" spellcheck="false"></textarea>
       <div class="hint">Formato: <code>{"categoria": [["Nome", "https://…"], …], …}</code>. Vale para todos os temas.</div>
@@ -460,16 +519,19 @@ body[data-theme="chan"] { background: #1d1f21; }
    Edite pela engrenagem (Opções → Links). Isto aqui é só o padrão inicial. */
 const DEFAULT_LINKS = {
   general: [["YouTube","https://www.youtube.com"],["Twitter","https://x.com"],["Reddit","https://www.reddit.com"],["Discord","https://discord.com/app"],["WhatsApp","https://web.whatsapp.com"]],
-  dev:     [["GitHub","https://github.com"],["Claude","https://claude.ai"],["Gmail","https://mail.google.com"]],
+  dev:     [["GitHub","https://github.com"],["Claude","https://claude.ai"],["ChatGPT","https://chatgpt.com"],["Gmail","https://mail.google.com"]],
   news:    [["Hacker News","https://news.ycombinator.com"],["Slashdot","https://slashdot.org"],["Lobsters","https://lobste.rs"],["Ars Technica","https://arstechnica.com"],["Tecnoblog","https://tecnoblog.net"]],
   misc:    [["Wallhaven","https://wallhaven.cc"],["r/startpages","https://www.reddit.com/r/startpages"],["Maps","https://www.google.com/maps"]],
-  chan:    [["/wg/","https://boards.4chan.org/wg/catalog"],["/g/","https://boards.4chan.org/g/catalog"],["/a/","https://boards.4chan.org/a/catalog"],["/v/","https://boards.4chan.org/v/catalog"],["/mu/","https://boards.4chan.org/mu/catalog"]],
-  media:   [["MyAnimeList","https://myanimelist.net"],["AniList","https://anilist.co"],["Letterboxd","https://letterboxd.com"],["RateYourMusic","https://rateyourmusic.com"],["Twitch","https://www.twitch.tv"]],
+  chan:    [["/wg/","https://boards.4chan.org/wg/"],["/g/","https://boards.4chan.org/g/"],["/a/","https://boards.4chan.org/a/"],["/v/","https://boards.4chan.org/v/"],["/mu/","https://boards.4chan.org/mu/"]],
 };
+const SETTINGS_VERSION = 2;
 const DEFAULTS = {
+  v: SETTINGS_VERSION,
   theme: "home", title: "startpage", name: "", newTab: false,
   image: "retro-bg.jpg", imageUrl: "",
-  stats: { time: true, tz: true, date: true, countdown: true, weather: true, notes: true },
+  stats: { time: true, tz: false, date: true, countdown: true, weather: true, notes: false },
+  sides: { news: true, forecast: true },
+  newsFeed: "https://tecnoblog.net/feed/",
   tz: "America/Sao_Paulo", tzLabel: "Brasília", city: "Curitiba",
   countdowns: "Ano Novo | 01-01\nNatal | 12-25",
   links: null,
@@ -502,15 +564,30 @@ const store = {
 };
 
 /* ======================= configurações ======================= */
+function migrate(s) {
+  if ((s.v || 1) < 2) {
+    s.stats = { ...(s.stats || {}), tz: false, notes: false };          // sem Tóquio/outro fuso e sem "Outros"
+    if (s.links && typeof s.links === "object") {
+      delete s.links.media;
+      if (Array.isArray(s.links.dev) && !s.links.dev.some(l => /chatgpt/i.test(l[0] + l[1])))
+        s.links.dev.splice(Math.min(2, s.links.dev.length), 0, ["ChatGPT", "https://chatgpt.com"]);
+      for (const list of Object.values(s.links)) if (Array.isArray(list))
+        list.forEach(l => { if (typeof l[1] === "string") l[1] = l[1].replace(/^(https?:\/\/boards\.4chan(?:nel)?\.org\/[^/]+\/)catalog\/?$/, "$1"); });
+    }
+    s.v = 2;
+  }
+  return s;
+}
 function loadSettings() {
-  const s = store.get("startSettings", {});
+  const s = migrate(store.get("startSettings", {}));
   const old = store.get("startTheme", null) ?? (() => { try { return localStorage.getItem("startTheme"); } catch { return null; } })();
-  const out = { ...DEFAULTS, ...s, stats: { ...DEFAULTS.stats, ...(s.stats || {}) } };
+  const out = { ...DEFAULTS, ...s, stats: { ...DEFAULTS.stats, ...(s.stats || {}) }, sides: { ...DEFAULTS.sides, ...(s.sides || {}) } };
   if (!s.theme && THEMES.includes(old)) out.theme = old;
   if (!THEMES.includes(out.theme)) out.theme = "home";
   return out;
 }
 let S = loadSettings();
+store.set("startSettings", S);
 const LINKS = () => (S.links && typeof S.links === "object" && Object.keys(S.links).length) ? S.links : DEFAULT_LINKS;
 const saveSettings = () => store.set("startSettings", S);
 
@@ -646,7 +723,10 @@ function renderChan() {
   img.onerror = () => $("#chanPic").hidden = true;   // caminho errado: some em vez de mostrar caixa vazia
   $("#chanPic").hidden = true;
   if (src) img.src = src; else img.removeAttribute("src");
+  $("#newsCol").hidden = !S.sides.news;
+  $("#fcCol").hidden = !S.sides.forecast;
   renderStats();
+  if (S.sides.news) loadNews();
 }
 function greetWord() { const h = new Date().getHours(); return h < 5 ? "Boa madrugada" : h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"; }
 
@@ -668,7 +748,7 @@ function renderStats() {
   $("#chanStats").replaceChildren(...cols);
   $("#chanStatsBox").hidden = !cols.length;
   if (st.countdown) renderCountdowns();
-  if (st.weather && S.city.trim()) loadWeather();
+  if (st.weather || S.sides.forecast) loadWeather();
   updateNotesStat();
 }
 function renderCountdowns() {
@@ -693,31 +773,110 @@ function renderCountdowns() {
 const WMO = { 0: "céu limpo", 1: "quase limpo", 2: "parcialmente nublado", 3: "nublado", 45: "neblina", 48: "neblina", 51: "garoa fraca", 53: "garoa", 55: "garoa forte",
   61: "chuva fraca", 63: "chuva", 65: "chuva forte", 66: "chuva congelante", 67: "chuva congelante", 71: "neve fraca", 73: "neve", 75: "neve forte", 77: "granizo fino",
   80: "pancadas fracas", 81: "pancadas", 82: "pancadas fortes", 85: "neve", 86: "neve forte", 95: "trovoadas", 96: "trovoadas c/ granizo", 99: "trovoadas c/ granizo" };
-async function loadWeather() {
-  const city = S.city.trim(), key = "startWeather";
-  const showW = w => {
-    const b = $("#sW"); if (!b) return;
-    b.replaceChildren(el("b", { className: "t", textContent: `Clima (${w.place})` }),
-      line("Agora", "", `${Math.round(w.t)}°C, ${WMO[w.code] ?? "—"}`),
-      line("Mín/Máx", "", `${Math.round(w.min)}° / ${Math.round(w.max)}°`),
-      line("Sensação", "", `${Math.round(w.feel)}°`),
-      line("Chuva", "", `${w.rain ?? 0}% hoje`));
-  };
+const wIcon = code => {
+  const C = '<path d="M9 21h13a4.5 4.5 0 0 0 0-9 6.5 6.5 0 0 0-12.4-1.6A5.3 5.3 0 0 0 9 21z" fill="#969896"/>';
+  const SUN = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#f0c674"/>` +
+    [...Array(8)].map((_, i) => { const a = i * Math.PI / 4, c = Math.cos(a), s = Math.sin(a);
+      return `<path d="M${x + c * (r + 2.5)} ${y + s * (r + 2.5)}L${x + c * (r + 5.5)} ${y + s * (r + 5.5)}" stroke="#f0c674" stroke-width="2" stroke-linecap="round"/>`; }).join("");
+  const DROPS = '<path d="M11 24l-2 4M17 24l-2 4M23 24l-2 4" stroke="#81a2be" stroke-width="2.2" stroke-linecap="round"/>';
+  let body;
+  if (code <= 1) body = SUN(16, 16, 6.5);
+  else if (code === 2) body = SUN(12, 11, 5) + C;
+  else if (code === 3 || code === 45 || code === 48) body = C + (code >= 45 ? '<path d="M6 25h20M9 29h16" stroke="#969896" stroke-width="2" stroke-linecap="round"/>' : "");
+  else if (code >= 95) body = C + '<path d="M17 21l-4 6h4l-3 5" fill="none" stroke="#f0c674" stroke-width="2.2" stroke-linejoin="round"/>';
+  else if ((code >= 71 && code <= 77) || code === 85 || code === 86) body = C + '<g fill="#c5c8c6"><circle cx="11" cy="26" r="1.6"/><circle cx="17" cy="28" r="1.6"/><circle cx="23" cy="26" r="1.6"/></g>';
+  else body = C + DROPS;
+  return `<svg viewBox="0 0 32 32" aria-hidden="true">${body}</svg>`;
+};
+async function getWeather() {
+  const city = S.city.trim(), key = "startWeather2";
+  if (!city) return null;
   const cached = store.get(key, null);
-  if (cached && cached.city === city && Date.now() - cached.at < 30 * 60e3) return showW(cached.w);
+  if (cached && cached.city === city && Date.now() - cached.at < 30 * 60e3) return cached.w;
   try {
     const g = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?count=1&language=pt&name=${encodeURIComponent(city)}`)).json();
     const p = g.results?.[0]; if (!p) throw new Error("cidade não encontrada");
-    const f = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&timezone=auto&forecast_days=1` +
-      `&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max`)).json();
+    const f = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&timezone=auto&forecast_days=7` +
+      `&current=temperature_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max`)).json();
     const w = { place: p.name, t: f.current.temperature_2m, feel: f.current.apparent_temperature, code: f.current.weather_code,
-      min: f.daily.temperature_2m_min[0], max: f.daily.temperature_2m_max[0], rain: f.daily.precipitation_probability_max[0] };
-    store.set(key, { city, at: Date.now(), w }); showW(w);
+      days: f.daily.time.map((d, i) => ({ d, code: f.daily.weather_code[i], max: f.daily.temperature_2m_max[i], min: f.daily.temperature_2m_min[i], rain: f.daily.precipitation_probability_max[i] })) };
+    store.set(key, { city, at: Date.now(), w });
+    return w;
   } catch (e) {
-    if (cached && cached.city === city) return showW(cached.w);
-    const b = $("#sW"); if (b) b.replaceChildren(el("b", { className: "t", textContent: "Clima" }),
-      el("div", { className: "dim", textContent: e.message === "cidade não encontrada" ? `"${city}" não encontrada` : "sem conexão" }));
+    if (cached && cached.city === city) return cached.w;
+    throw e;
   }
+}
+async function loadWeather() {
+  const showErr = e => {
+    const msg = !S.city.trim() ? "defina a cidade na engrenagem" : e?.message === "cidade não encontrada" ? `"${S.city.trim()}" não encontrada` : "sem conexão";
+    const b = $("#sW"); if (b) b.replaceChildren(el("b", { className: "t", textContent: "Clima" }), el("div", { className: "dim", textContent: msg }));
+    $("#fcList").replaceChildren(el("div", { className: "dim", textContent: msg }));
+  };
+  let w;
+  try { w = await getWeather(); } catch (e) { return showErr(e); }
+  if (!w) return showErr();
+  const d0 = w.days[0];
+  const b = $("#sW");
+  if (b) b.replaceChildren(el("b", { className: "t", textContent: `Clima (${w.place})` }),
+    line("Agora", "", `${Math.round(w.t)}°C, ${WMO[w.code] ?? "—"}`),
+    line("Mín/Máx", "", `${Math.round(d0.min)}° / ${Math.round(d0.max)}°`),
+    line("Sensação", "", `${Math.round(w.feel)}°`),
+    line("Chuva", "", `${d0.rain ?? 0}% hoje`));
+  $("#fcCity").textContent = w.place;
+  $("#fcList").replaceChildren(...w.days.map((d, i) => {
+    const dt = new Date(d.d + "T12:00:00");
+    const name = i === 0 ? "Hoje" : i === 1 ? "Amanhã" : dt.toLocaleDateString("pt-BR", { weekday: "long" }).replace("-feira", "");
+    const card = el("div", { className: "day" + (i === 0 ? " today" : ""), title: WMO[d.code] ?? "" }, [
+      el("div", { className: "dn" }, [name, el("small", { textContent: dt.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) })]),
+      el("div", { className: "tp" }, [el("b", { textContent: `${Math.round(d.max)}°` }), " / ", el("span", { textContent: `${Math.round(d.min)}°` })]),
+      el("div", { className: "rn", textContent: `${WMO[d.code] ?? "—"} · chuva ${d.rain ?? 0}%` }),
+    ]);
+    card.insertAdjacentHTML("beforeend", wIcon(d.code));
+    return card;
+  }));
+}
+
+/* notícias: feed RSS via rss2json (os sites não liberam CORS para file://), cache de 30 min */
+const ago = t => {
+  const m = Math.max(0, Math.round((Date.now() - t) / 60e3));
+  return m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} d`;
+};
+const safeUrl = u => (typeof u === "string" && /^https?:\/\//i.test(u)) ? u : "";
+async function loadNews() {
+  const feed = S.newsFeed.trim() || DEFAULTS.newsFeed, key = "startNews";
+  let data = store.get(key, null);
+  if (!data || data.feed !== feed || Date.now() - data.at > 30 * 60e3) {
+    try {
+      const r = await (await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed)}`)).json();
+      if (r.status !== "ok") throw new Error(r.message || "feed inválido");
+      const firstImg = h => (String(h || "").match(/<img[^>]+src=["']([^"']+)["']/i) || [])[1];
+      const items = r.items.map(it => ({
+        title: String(it.title || "").trim(), link: safeUrl(it.link),
+        at: Date.parse(String(it.pubDate || "").replace(" ", "T") + "Z") || Date.now(),
+        img: safeUrl(it.thumbnail) || (/^image\//.test(it.enclosure?.type || "") || /\.(jpe?g|png|webp|gif)(\?|$)/i.test(it.enclosure?.link || "") ? safeUrl(it.enclosure.link) : "") || safeUrl(firstImg(it.description) || firstImg(it.content)),
+      })).filter(it => it.title && it.link);
+      data = { feed, at: Date.now(), source: r.feed?.title || "", items };
+      store.set(key, data);
+    } catch (e) {
+      if (!data || data.feed !== feed) {
+        $("#newsList").replaceChildren(el("div", { className: "dim", textContent: "não deu para carregar as notícias (" + (e.message || "sem conexão") + ")" }));
+        return;
+      }
+    }
+  }
+  $("#newsSrc").textContent = data.source;
+  $("#newsList").replaceChildren(...data.items.slice(0, 10).map((it, i) => {
+    const a = el("a", { className: "news" + (i === 0 ? " big" : ""), href: it.link, title: it.title });
+    if (it.img) {
+      const img = el("img", { src: it.img, alt: "", loading: "lazy", referrerPolicy: "no-referrer" });
+      img.onerror = () => { img.remove(); a.classList.add("noimg"); };
+      a.append(img);
+    } else a.classList.add("noimg");
+    a.append(el("div", {}, [el("div", { className: "tt", textContent: it.title }), el("div", { className: "ago", textContent: ago(it.at) })]));
+    return a;
+  }));
+  applyNewTab();
 }
 
 /* notas e abas */
@@ -800,6 +959,7 @@ function openOpts() {
   $("#o-newtab").checked = S.newTab; $("#o-image").value = S.image; $("#o-imgurl").value = S.imageUrl;
   $$("[data-stat]").forEach(c => c.checked = !!S.stats[c.dataset.stat]);
   $("#o-tz").value = S.tz; $("#o-tzlabel").value = S.tzLabel; $("#o-city").value = S.city; $("#o-cd").value = S.countdowns;
+  $("#o-news").checked = S.sides.news; $("#o-fc").checked = S.sides.forecast; $("#o-feed").value = S.newsFeed;
   $("#o-links").value = JSON.stringify(LINKS(), null, 2).replace(/\[\n\s+("[^"]*"),\n\s+("[^"]*")\n\s+\]/g, "[$1, $2]");
   $("#o-err").textContent = ""; syncImgRow();
   opts.classList.add("open"); $("#o-theme").focus();
@@ -821,9 +981,10 @@ $("#o-save").onclick = () => {
     image: $("#o-image").value, imageUrl: $("#o-imgurl").value,
     stats: Object.fromEntries($$("[data-stat]").map(c => [c.dataset.stat, c.checked])),
     tz: $("#o-tz").value.trim() || DEFAULTS.tz, tzLabel: $("#o-tzlabel").value, city: $("#o-city").value, countdowns: $("#o-cd").value,
+    sides: { news: $("#o-news").checked, forecast: $("#o-fc").checked }, newsFeed: $("#o-feed").value.trim() || DEFAULTS.newsFeed,
     links: JSON.stringify(links) === JSON.stringify(DEFAULT_LINKS) ? null : links,
   };
-  if (cityChanged) store.set("startWeather", null);
+  if (cityChanged) store.set("startWeather2", null);
   saveSettings(); setTheme(S.theme); renderAll(); closeOpts();
 };
 $("#gear").onclick = openOpts;
@@ -840,10 +1001,11 @@ $("#importFile").addEventListener("change", async e => {
     const data = JSON.parse(await f.text());
     if (!data || !data.settings) throw new Error("arquivo não é um backup da startpage");
     if (data.settings.links) { const err = validLinks(data.settings.links); if (err) throw new Error(err); }
-    S = { ...DEFAULTS, ...data.settings, stats: { ...DEFAULTS.stats, ...(data.settings.stats || {}) } };
+    const imp = migrate({ ...data.settings });
+    S = { ...DEFAULTS, ...imp, stats: { ...DEFAULTS.stats, ...(imp.stats || {}) }, sides: { ...DEFAULTS.sides, ...(imp.sides || {}) } };
     if (!THEMES.includes(S.theme)) S.theme = "home";
     if (typeof data.notes === "string") { notes.value = data.notes; store.set("startNotes", notes.value); }
-    store.set("startWeather", null); saveSettings(); setTheme(S.theme); renderAll();
+    store.set("startWeather2", null); saveSettings(); setTheme(S.theme); renderAll();
     if (opts.classList.contains("open")) openOpts();
     alert("Configurações importadas.");
   } catch (err) { alert("Não deu para importar: " + err.message); }

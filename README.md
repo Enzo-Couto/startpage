@@ -9,6 +9,7 @@ Botão ⚙ no canto inferior direito (ou tecla `O`):
 - tema, título, seu nome (saudação), abrir links em nova aba
 - imagem do tema chan (as do repositório ou qualquer caminho/URL)
 - informações do tema chan: hora, outro fuso, data, contagens regressivas, clima (Open-Meteo) e notas
+- colunas laterais do tema chan: notícias tech com imagens (feed RSS via rss2json, padrão Tecnoblog) e previsão de 7 dias (Open-Meteo)
 - links de todos os temas, editados em JSON
 - exportar / importar as configurações
 

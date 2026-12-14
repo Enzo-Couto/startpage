@@ -166,8 +166,15 @@ body[data-theme="home"] { background: #1c1b25; }
 .home .hsearch input::placeholder { color: #6c6886; }
 .home .bangs { margin-top: 10px; font-size: 12px; }
 .home .wrap.news-on { grid-template-columns: 252px auto 270px; grid-template-areas: "head head head" "pic cols news"; column-gap: 40px; transform: none; }
-.home .hnews { grid-area: news; align-self: start; }
+.home .hnews { grid-area: news; align-self: start; display: grid; gap: 22px; }
 .home .hnews h2 small { font-size: 11px; color: #6c6886; margin-left: 6px; }
+.home .hfc .now2 { font-size: 12.5px; color: #cfcde0; margin: -6px 0 6px; }
+.home .hfc .fd { display: grid; grid-template-columns: 40px 24px 1fr auto; align-items: center; gap: 6px; font-size: 12.5px; padding: 2px 0; }
+.home .hfc .fd .dn { color: #8aaef0; text-transform: lowercase; }
+.home .hfc .fd.today .dn { color: #c3a6f5; font-weight: 700; }
+.home .hfc .fd svg { width: 22px; height: 22px; }
+.home .hfc .fd .tp b { color: #f0c6a0; font-weight: 400; } .home .hfc .fd .tp span { color: #8aaef0; }
+.home .hfc .fd .rn { color: #6c6886; font-size: 11px; margin-left: 6px; }
 .home .hnews .news { display: grid; grid-template-columns: 62px 1fr; gap: 8px; align-items: start; padding: 5px 0; }
 .home .hnews .news img { width: 62px; height: 40px; object-fit: cover; border-radius: 2px; opacity: .85; }
 .home .hnews .news.noimg { grid-template-columns: 1fr; }
@@ -256,6 +263,13 @@ body[data-theme="retro"] { background: #2a2420; overflow-x: hidden; }
 .win .newsbar .ago { font-size: 10.5px; color: #3d4560; }
 .win .newsbar .news:hover, .win .newsbar .news:focus { background: #3b5791; color: #f2f4ff; outline: 0; }
 .win .newsbar .news:hover .ago, .win .newsbar .news:focus .ago { color: #c9d1f0; }
+.win .newsbar .fcl { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.win .newsbar .fd { background: #d9ddef; border: 1px solid #2d3d48; color: #141824; padding: 4px 4px 5px; text-align: center; font-size: 12px; display: grid; justify-items: center; gap: 1px; }
+.win .newsbar .fd.today { background: #c4cae6; box-shadow: inset 0 0 0 2px #3b5791; }
+.win .newsbar .fd .dn { letter-spacing: .08em; text-transform: lowercase; }
+.win .newsbar .fd svg { width: 30px; height: 30px; filter: brightness(.6) saturate(1.6) contrast(1.2); }
+.win .newsbar .fd .tp b { font-weight: 700; } .win .newsbar .fd .tp span { color: #3d4560; }
+.win .newsbar .fd .rn { font-size: 10.5px; color: #3d4560; }
 .win .newsbar .dim { background: #a7b0dc; border: 1px solid #2d3d48; padding: 6px 10px; grid-column: 1 / -1; font-size: 12px; }
 @media (max-width: 900px) { .win .newsbar .list { grid-template-columns: repeat(2, 1fr); } }
 .win .bangs { width: 80%; margin-top: -14px; font: 12px Tahoma, sans-serif; letter-spacing: .06em; }
@@ -299,18 +313,20 @@ body[data-theme="portal"] { background: #0e0f12; }
 }
 .portal .searchrow input { width: 230px; }
 .portal .stage {
-  grid-column: 2; grid-row: 3; position: relative; padding: 6px 0 30px;
+  grid-column: 2; grid-row: 3; position: relative; padding: 10px 12px 30px;
   background: var(--stage);
-  display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 8px 10px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 310px)); justify-content: center; align-content: start; align-items: start; gap: 10px;
 }
+@media (max-width: 1180px) { .portal .stage { grid-template-columns: repeat(2, minmax(0, 330px)); } }
+@media (max-width: 760px)  { .portal .stage { grid-template-columns: minmax(0, 420px); } }
 .portal .stage::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: var(--img-portalBg, url("portal-bg.jpg")) center / cover; opacity: .22; filter: grayscale(1) brightness(.6);
 }
 html[data-portalbg="custom"] .portal .stage::before { opacity: .55; filter: none; }
-.portal .stack { display: flex; flex-direction: column; gap: 8px; position: relative; }
+.portal .stack { display: flex; flex-direction: column; gap: 10px; position: relative; min-width: 0; }
 .portal .box {
-  border: 1px solid var(--line); background: var(--box); position: relative; min-width: 180px;
+  border: 1px solid var(--line); background: var(--box); position: relative; min-width: 0;
   box-shadow: inset 0 0 0 1px #2a2d34, 0 2px 8px rgba(0,0,0,.4);
 }
 .portal .box > h3, .portal .duo > div > h3 {
@@ -318,8 +334,18 @@ html[data-portalbg="custom"] .portal .stage::before { opacity: .55; filter: none
   font-size: 12px; padding: 2px 6px; font-weight: bold; border-bottom: 1px solid var(--line);
 }
 .portal .box .in { padding: 5px 6px; }
-.portal .bangs { padding: 6px; justify-content: flex-start; gap: 4px; max-width: 290px; }
-.portal .pnews { width: 250px; padding: 2px 6px 4px; }
+.portal .bangs { padding: 6px; justify-content: flex-start; gap: 4px; }
+.portal .pnews { padding: 2px 6px 4px; }
+.portal .pfc { padding: 4px 6px 6px; }
+.portal .pfc .now2 { padding: 2px 0 5px; border-bottom: 1px dotted var(--fieldline); margin-bottom: 3px; }
+.portal .pfc .now2 b { color: var(--accent); font-size: 15px; }
+.portal .pfc .fd { display: grid; grid-template-columns: 46px 22px 62px 1fr; align-items: center; gap: 4px; padding: 1px 0; }
+.portal .pfc .fd.today .dn { color: var(--accent); font-weight: bold; }
+.portal .pfc .fd .dn { text-transform: capitalize; }
+.portal .pfc .fd svg { width: 20px; height: 20px; }
+.portal .pfc .fd .tp b { color: #f0c674; font-weight: normal; } .portal .pfc .fd .tp span { color: #8ab0d8; }
+.portal .pfc .fd .rn { color: var(--muted); font-size: 10px; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.portal .pfc .dim { color: var(--muted); }
 .portal .pnews .news { display: grid; grid-template-columns: 54px 1fr; gap: 6px; padding: 4px 0; border-bottom: 1px dotted var(--fieldline); align-items: start; }
 .portal .pnews .news:last-child { border-bottom: 0; }
 .portal .pnews .news.noimg { grid-template-columns: 1fr; }
@@ -455,7 +481,10 @@ body[data-theme="imageboard"] { background: #1d1f21; }
     </div>
     <div class="pic" aria-hidden="true"></div>
     <div class="cols" id="homeCols"></div>
-    <div class="hnews" id="homeNewsBox"><h2>feed<small id="homeNewsSrc"></small></h2><div id="homeNews"></div></div>
+    <div class="hnews" id="homeSide">
+      <div class="hfc" id="homeFcBox"><h2>weather<small id="homeFcCity"></small></h2><div id="homeFc"></div></div>
+      <div id="homeNewsBox"><h2>feed<small id="homeNewsSrc"></small></h2><div id="homeNews"></div></div>
+    </div>
   </div>
 </section>
 
@@ -474,7 +503,10 @@ body[data-theme="imageboard"] { background: #1d1f21; }
         </div>
       </div>
     </div>
-    <div class="newsbar" id="retroNewsBox"><div class="nb-h"><span>headlines.txt</span><small id="retroNewsSrc"></small></div><div class="list" id="retroNews"></div></div>
+    <div class="newsbar" id="retroSide">
+      <div id="retroNewsBox"><div class="nb-h"><span>headlines.txt</span><small id="retroNewsSrc"></small></div><div class="list" id="retroNews"></div></div>
+      <div id="retroFcBox"><div class="nb-h" style="border-top:3px solid #6f8fa0"><span>forecast.exe</span><small id="retroFcCity"></small></div><div class="fcl" id="retroFc"></div></div>
+    </div>
   </div>
 </section>
 
@@ -635,7 +667,7 @@ body[data-theme="imageboard"] { background: #1d1f21; }
       <h3>Notícias e previsão</h3>
       <div class="checks">
         <label><input type="checkbox" id="o-news"> Notícias tech (todos os temas)</label>
-        <label><input type="checkbox" id="o-fc"> Previsão do tempo (tema imageboard)</label>
+        <label><input type="checkbox" id="o-fc"> Previsão do tempo (todos os temas)</label>
       </div>
       <div class="sub">
         <div class="r"><label for="o-feed">Feed RSS das notícias</label><input type="text" id="o-feed" placeholder="https://tecnoblog.net/feed/"></div>
@@ -880,13 +912,16 @@ function renderPortal() {
       ])])
     : box(a, [list(L, a)]);
   const pairs = []; for (let i = 0; i < keys.length; i += 2) pairs.push(pairBox(keys[i], keys[i + 1]));
+  // 3 colunas: buscas | links | relógio, clima e notícias
   const stacks = [
-    [box("Web Archive", [miniSearch("Wayback Machine", "wb", "url")]), box("Encyclopedia", [miniSearch("", "w", "wikipedia")])],
-    [box("Anime & Manga", [miniSearch("", "mal", "search MAL")]), box("Search shortcuts", [el("div", { className: "bangs", id: "portalBangs" })])],
-    [...(S.sides.news ? [box("Tech News", [el("div", { className: "pnews", id: "portalNews" })])] : []),
-     box("Clock", [el("div", { className: "in", id: "portalClock", style: "text-align:center;font:bold 20px Verdana;color:#f0a830" })])],
+    [box("Search shortcuts", [el("div", { className: "bangs", id: "portalBangs" })]),
+     box("Web Archive", [miniSearch("Wayback Machine", "wb", "url")]), box("Encyclopedia", [miniSearch("", "w", "wikipedia")]),
+     box("Anime & Manga", [miniSearch("", "mal", "search MAL")])],
+    pairs,
+    [box("Clock", [el("div", { className: "in", id: "portalClock", style: "text-align:center;font:bold 20px Verdana;color:#f0a830" })]),
+     ...(S.sides.forecast ? [box("Weather", [el("div", { className: "pfc", id: "portalFc" }, [el("div", { className: "dim", textContent: "carregando…" })])])] : []),
+     ...(S.sides.news ? [box("Tech News", [el("div", { className: "pnews", id: "portalNews" })])] : [])],
   ];
-  pairs.forEach((p, i) => stacks[i % 3].splice(i % 3 === 2 ? stacks[2].length - 1 : stacks[i % 3].length, 0, p));
   $("#stage").replaceChildren(...stacks.map(s => el("div", { className: "stack" }, s)));
   $("#portalBangs").replaceChildren(...bangBar(() => $("#portalSearch input")));
   $("#portalLeft").replaceChildren(
@@ -996,6 +1031,7 @@ async function loadWeather() {
     const msg = !S.city.trim() ? "defina a cidade na engrenagem" : e?.message === "cidade não encontrada" ? `"${S.city.trim()}" não encontrada` : "sem conexão";
     const b = $("#sW"); if (b) b.replaceChildren(el("b", { className: "t", textContent: "Clima" }), el("div", { className: "dim", textContent: msg }));
     $("#fcList").replaceChildren(el("div", { className: "dim", textContent: msg }));
+    FC_TARGETS().forEach(t => t.list && t.list.replaceChildren(el("div", { className: "dim", textContent: msg })));
   };
   let w;
   try { w = await getWeather(); } catch (e) { return showErr(e); }
@@ -1019,7 +1055,28 @@ async function loadWeather() {
     card.insertAdjacentHTML("beforeend", wIcon(d.code));
     return card;
   }));
+  // versões compactas para os outros temas
+  for (const t of FC_TARGETS()) {
+    if (!t.list) continue;
+    if (t.city) t.city.textContent = w.place;
+    const now = t.now ? [el("div", { className: "now2" }, [...(t.place ? [w.place + ": "] : []), el("b", { textContent: `${Math.round(w.t)}°C` }), `, ${WMO[w.code] ?? "—"}`])] : [];
+    t.list.replaceChildren(...now, ...w.days.map((d, i) => {
+      const dt = new Date(d.d + "T12:00:00");
+      const name = i === 0 ? "hoje" : dt.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "");
+      const row = el("div", { className: "fd" + (i === 0 ? " today" : ""), title: `${WMO[d.code] ?? ""} · chuva ${d.rain ?? 0}%` }, [el("span", { className: "dn", textContent: name })]);
+      row.insertAdjacentHTML("beforeend", wIcon(d.code));
+      row.append(el("span", { className: "tp" }, [el("b", { textContent: `${Math.round(d.max)}°` }), " / ", el("span", { textContent: `${Math.round(d.min)}°` })]));
+      if (t.rain) row.append(el("span", { className: "rn", textContent: `${d.rain ?? 0}%` }));
+      return row;
+    }));
+  }
 }
+// onde a previsão aparece fora do tema imageboard
+const FC_TARGETS = () => [
+  { list: $("#homeFc"), city: $("#homeFcCity"), now: true, rain: true },
+  { list: $("#retroFc"), city: $("#retroFcCity") },
+  { list: $("#portalFc"), now: true, place: true, rain: true },
+];
 
 /* notícias: feed RSS via rss2json (os sites não liberam CORS para file://), cache de 30 min */
 const ago = t => {
@@ -1059,7 +1116,7 @@ async function loadNews() {
 // onde as notícias aparecem em cada tema, e quantas
 const NEWS_TARGETS = () => [
   { list: $("#newsList"), src: $("#newsSrc"), n: 10, big: true },     // imageboard
-  { list: $("#homeNews"), src: $("#homeNewsSrc"), n: 6 },             // home
+  { list: $("#homeNews"), src: $("#homeNewsSrc"), n: S.sides.forecast ? 4 : 6 },             // home
   { list: $("#retroNews"), src: $("#retroNewsSrc"), n: 5 },           // retro
   { list: $("#portalNews"), n: 6 },                                   // portal
 ];
@@ -1280,8 +1337,11 @@ function renderBangs() {
 }
 function renderAll() {
   renderHome(); renderRetro(); renderPortal(); renderChan(); renderBangs(); applyImages(); applyNewTab(); tick();
-  $(".home .wrap").classList.toggle("news-on", S.sides.news); $("#homeNewsBox").hidden = !S.sides.news;
-  $(".win").classList.toggle("news-on", S.sides.news); $("#retroNewsBox").hidden = !S.sides.news;
+  const side = S.sides.news || S.sides.forecast;
+  $(".home .wrap").classList.toggle("news-on", side); $("#homeSide").hidden = !side;
+  $("#homeNewsBox").hidden = !S.sides.news; $("#homeFcBox").hidden = !S.sides.forecast;
+  $(".win").classList.toggle("news-on", side); $("#retroSide").hidden = !side;
+  $("#retroNewsBox").hidden = !S.sides.news; $("#retroFcBox").hidden = !S.sides.forecast;
   if (S.sides.news) loadNews();
 }
 
@@ -1399,7 +1459,8 @@ const CHANGELOG = [
     "2026-12-14",
     [
       "O tema \"chan\" agora se chama \"imageboard\". O endereço index.html#chan continua funcionando.",
-      "Notícias tech também nos temas home, retro e portal (liga e desliga na engrenagem).",
+      "Notícias tech e previsão do tempo também nos temas home, retro e portal (liga e desliga na engrenagem).",
+      "Tema portal reorganizado em 3 colunas alinhadas: buscas, links e relógio/clima/notícias.",
       "Aviso quando sai uma versão nova, com botão para baixar o ZIP num clique e ver o que mudou.",
       "Botão \"Procurar atualização\" na janela de novidades, e opção para desligar o aviso."
     ]

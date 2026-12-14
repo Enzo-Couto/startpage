@@ -16,7 +16,7 @@ Uma startpage (página inicial / nova aba) para o navegador, inspirada nas threa
   - tema, título, seu nome (saudação) e abrir links em nova aba;
   - **imagens e fundos** de cada tema: imagens incluídas, **imagem do seu computador**, endereço/caminho, **cor sólida** ou **gradiente** (com botão para sortear um);
   - informações do tema imageboard: hora, hora em outra cidade, data, contagens regressivas, clima e notas;
-  - **notícias tech com imagens** (qualquer feed RSS) em todos os temas, e **previsão do tempo de 7 dias** no tema imageboard;
+  - **notícias tech com imagens** (qualquer feed RSS) e **previsão do tempo de 7 dias**, em todos os temas;
   - **atalhos de busca**: criar, editar e remover, e escolher a busca padrão;
   - links de todos os temas, editados em JSON;
   - exportar e importar as configurações (backup).
@@ -110,7 +110,7 @@ Quase tudo se ajusta pela **engrenagem**, sem editar arquivos:
 - **Atalhos de busca:** em *Opções → Atalhos de busca* (ou no **+ atalho** de qualquer tema). Cada atalho tem um código (`tb`), um nome (`Tecnoblog`) e o endereço de busca com `%s` no lugar do termo (`https://tecnoblog.net/?s=%s`). Para descobrir o endereço, pesquise algo no site, copie o endereço da página de resultados e troque o termo por `%s`. Use `%r` se o site precisar do termo sem codificar (como o Wayback Machine).
 - **Imagens e fundos:** em *Opções → Imagens e fundos*, para cada lugar (imagem lateral do home, fundo e janela do retro, fundo do portal, imagem do imageboard). Imagens enviadas do computador ficam salvas no navegador, reduzidas para no máximo 1600 px. Você também pode colocar arquivos na pasta e usar o nome no campo *endereço ou caminho* (por exemplo, `meu-wallpaper.jpg`).
 - **Notícias:** aparecem em todos os temas. Troque o feed RSS ou desligue em *Opções → Notícias e previsão*. O padrão é o do Tecnoblog.
-- **Clima:** a cidade vem em branco; escolha a sua em *Opções → Informações → Cidade do clima*. A previsão de 7 dias do tema imageboard usa a mesma cidade.
+- **Clima:** a cidade vem em branco; escolha a sua em *Opções → Informações → Cidade do clima*. A previsão de 7 dias, que aparece em todos os temas, usa a mesma cidade.
 - **Abrir num tema específico:** use `index.html#home`, `#retro`, `#portal` ou `#imageboard` no endereço. Isso não muda o tema salvo.
 
 Para mudar os **padrões** (para quem baixar a sua versão), edite `DEFAULT_LINKS` e `DEFAULTS` no começo do `<script>` do `index.html`.

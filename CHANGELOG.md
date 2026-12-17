@@ -2,6 +2,13 @@
 
 Todas as mudanças do Tabux. A mesma lista aparece no botão de novidades, ao lado da engrenagem.
 
+## v2.3.2 (2026-12-17)
+
+- Instalação de um comando: install.ps1 (Windows) e install.sh (Linux e macOS) baixam o Tabux, configuram o Firefox (página inicial e nova aba) e, rodados de novo, atualizam.
+- O instalador reconhece o Firefox snap do Ubuntu e o da Microsoft Store, e guarda cópia de um autoconfig que já existia.
+- O aviso de versão nova e a engrenagem (Atualizações e backup) mostram o comando de instalação do seu sistema, com botão de copiar.
+- README com seção de instalação rápida.
+
 ## v2.3.1 (2026-12-14)
 
 - Quantidade de notícias proporcional ao layout de cada tema, e um limite por tema na engrenagem (Notícias e previsão).

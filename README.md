@@ -8,6 +8,30 @@
 | **portal** | **imageboard** |
 | ![tema portal](docs/portal.png) | ![tema imageboard](docs/imageboard.png) |
 
+## Instalação rápida
+
+Um comando baixa o Tabux, coloca numa pasta fixa e, se você quiser, configura o **Firefox** para abrir o Tabux na página inicial e em **toda nova aba**. Rodar o mesmo comando de novo **atualiza** para a versão mais nova.
+
+**Windows** (abra o **PowerShell** e cole):
+```powershell
+irm https://raw.githubusercontent.com/Enzo-Couto/tabux/main/install.ps1 | iex
+```
+
+**Linux e macOS** (abra o **terminal** e cole):
+```sh
+curl -fsSL https://raw.githubusercontent.com/Enzo-Couto/tabux/main/install.sh | bash
+```
+
+O instalador:
+- instala em `Documentos\tabux` (Windows) ou `~/tabux` (Linux e macOS);
+- pergunta antes de mexer no Firefox, e pede a senha de administrador só para gravar na pasta do Firefox;
+- guarda uma cópia (`.bak`) de qualquer autoconfig que já existia;
+- no fim, mostra o endereço do Tabux e já copia para a área de transferência, para usar em outro navegador.
+
+Depois é só **fechar o Firefox por completo e abrir de novo**. Quer ver o que o script faz antes? Abra o [`install.ps1`](install.ps1) ou o [`install.sh`](install.sh): são curtos e comentados.
+
+Prefere não rodar comandos? Veja [Instalação manual](#instalação-manual).
+
 ## Recursos
 
 - **4 temas:** `home` (escuro minimalista com fundo topográfico), `retro` (janela anos 90 com filtro VHS nas janelas, no fundo, nos dois ou desligado, e notícias e previsão embaixo ou nas laterais), `portal` (portal anos 2000, escuro) e `imageboard` (estilo página inicial de imageboard, escuro). O ícone da aba muda junto com o tema.
@@ -24,7 +48,11 @@
 - **Novidades:** o botão ao lado da engrenagem (ou tecla `C`) mostra o que mudou em cada versão, com uma bolinha laranja quando há versão nova. A lista completa está no [CHANGELOG.md](CHANGELOG.md).
 - **Fonte embutida** (Space Mono), então funciona sem internet. Só o clima e as notícias precisam de conexão.
 
-## Como baixar
+## Instalação manual
+
+Se você usou a [instalação rápida](#instalação-rápida), pode pular esta parte.
+
+### Como baixar
 
 Escolha **um** dos jeitos abaixo e guarde a pasta num lugar fixo (por exemplo, `Documentos/tabux`). Se mover a pasta depois, é preciso atualizar o endereço no navegador.
 
@@ -45,19 +73,7 @@ gh repo clone Enzo-Couto/tabux
 
 Para testar, é só abrir o `index.html` com dois cliques.
 
-## Como atualizar
-
-O Tabux avisa sozinho quando sai uma versão nova (dá para desligar em *Opções → Atualizações e backup*). Também dá para procurar na mão, no botão de novidades → **Procurar atualização**.
-
-1. Clique em **Baixar** no aviso. O ZIP da versão nova é baixado.
-2. Abra o ZIP e copie os arquivos de dentro da pasta `tabux-main` para a pasta do Tabux, substituindo os antigos. O aviso mostra qual é a sua pasta.
-3. Recarregue a página.
-
-Suas configurações, notas e imagens não se perdem, porque ficam salvas no navegador, não nos arquivos. Se você baixou com git, basta rodar `git pull` na pasta.
-
-Uma página aberta direto do disco não pode trocar os próprios arquivos, por isso o passo 2 é manual.
-
-## Como usar no navegador
+### Como usar no navegador
 
 O endereço da página é o caminho do `index.html` com `file:///` na frente, usando barras normais:
 
@@ -69,11 +85,11 @@ O endereço da página é o caminho do `index.html` com `file:///` na frente, us
 
 Dica: abra o `index.html` no navegador e copie o endereço da barra.
 
-### Firefox: página inicial
+#### Firefox: página inicial
 **Configurações → Início → Página inicial e novas janelas → Endereços personalizados…** e cole o endereço.
 
-### Firefox: nova aba
-O Firefox não deixa escolher a página de nova aba pelo menu. O jeito que funciona é o **autoconfig**: dois arquivos na pasta de instalação do Firefox. Os modelos estão na pasta [`firefox/`](firefox/) deste repositório.
+#### Firefox: nova aba
+O instalador da [instalação rápida](#instalação-rápida) faz isto sozinho. Para fazer à mão: o Firefox não deixa escolher a página de nova aba pelo menu, e o jeito que funciona é o **autoconfig**: dois arquivos na pasta de instalação do Firefox. Os modelos estão na pasta [`firefox/`](firefox/) deste repositório.
 
 1. Abra o [`firefox/autoconfig.cfg`](firefox/autoconfig.cfg) e troque o endereço em `STARTPAGE` pelo seu.
 2. Copie os arquivos para a pasta do Firefox (precisa de permissão de administrador):
@@ -87,13 +103,28 @@ O Firefox não deixa escolher a página de nova aba pelo menu. O jeito que funci
 3. Feche o Firefox por completo e abra de novo. A página inicial e as novas abas vão abrir o Tabux.
 
 Observações:
-- **Ubuntu com Firefox snap** (o padrão do Ubuntu): a pasta do snap é somente leitura, então o autoconfig não funciona. Dá para configurar só a página inicial, ou trocar o snap pelo Firefox `.deb` do [repositório APT oficial da Mozilla](https://support.mozilla.org/kb/install-firefox-linux). Faça backup do perfil antes de trocar. Coloque a startpage numa pasta sem ponto no nome (por exemplo `~/tabux`), porque o snap não lê pastas ocultas.
+- **Ubuntu com Firefox snap** (o padrão do Ubuntu): a pasta do snap é somente leitura, então o autoconfig não funciona. O instalador detecta isso e oferece configurar só a página inicial. Também dá ou trocar o snap pelo Firefox `.deb` do [repositório APT oficial da Mozilla](https://support.mozilla.org/kb/install-firefox-linux). Faça backup do perfil antes de trocar. Coloque a startpage numa pasta sem ponto no nome (por exemplo `~/tabux`), porque o snap não lê pastas ocultas.
+- **Firefox da Microsoft Store** (Windows): a pasta também é protegida. Configure só a página inicial, ou instale o Firefox pelo site da Mozilla.
 - Para desfazer, apague os dois arquivos.
 - Como o `autoconfig.cfg` também define a página inicial, trocar a página inicial pelas Configurações só dura até fechar o Firefox.
 
-### Chrome, Edge e Brave
+#### Chrome, Edge e Brave
 - **Página inicial:** Configurações → Ao iniciar → Abrir uma página específica → cole o endereço.
 - **Nova aba:** esses navegadores não aceitam um arquivo local como nova aba. Extensões como a *New Tab Override* até ajudam, mas, no modo de arquivo local, elas carregam só o HTML e as imagens não aparecem. Uma alternativa é publicar a pasta num site estático (por exemplo, GitHub Pages) e usar o endereço `https://` na extensão.
+
+## Como atualizar
+
+O jeito mais fácil é rodar de novo o comando da [instalação rápida](#instalação-rápida): ele baixa a versão nova e substitui os arquivos, sem mexer nas suas configurações. O próprio aviso de versão nova mostra o comando, com um botão para copiar.
+
+O Tabux avisa sozinho quando sai uma versão nova (dá para desligar em *Opções → Atualizações e backup*). Também dá para procurar na mão, no botão de novidades → **Procurar atualização**.
+
+1. Clique em **Baixar** no aviso. O ZIP da versão nova é baixado.
+2. Ou, à mão: abra o ZIP e copie os arquivos de dentro da pasta `tabux-main` para a pasta do Tabux, substituindo os antigos. O aviso mostra qual é a sua pasta.
+3. Recarregue a página.
+
+Suas configurações, notas e imagens não se perdem, porque ficam salvas no navegador, não nos arquivos. Se você baixou com git, basta rodar `git pull` na pasta.
+
+Uma página aberta direto do disco não pode trocar os próprios arquivos sozinha, por isso a atualização passa pelo comando ou pela cópia manual.
 
 ## Personalizando
 
@@ -143,6 +174,8 @@ index.html        a página inteira (HTML, CSS e JS, com a fonte embutida)
 *.jpg             imagens padrão dos temas
 fonts/OFL.txt     licença da fonte Space Mono
 firefox/          modelos de autoconfig para a nova aba do Firefox
+install.ps1       instalador e atualizador para Windows (PowerShell)
+install.sh        instalador e atualizador para Linux e macOS
 docs/             capturas de tela deste README
 CHANGELOG.md      o que mudou em cada versão
 version.json      versão atual, lida pelo aviso de atualização

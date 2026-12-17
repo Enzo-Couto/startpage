@@ -124,6 +124,8 @@ body[data-theme="imageboard"] .theme.imageboard { display: block; }
 #opts input[type=color] { width: 34px; height: 26px; padding: 0 2px; border: 1px solid #444; background: #282a2e; cursor: pointer; }
 #opts input[type=range] { width: 90px; accent-color: #81a2be; }
 #o-bangsec { scroll-margin-top: 40px; }
+.cmdrow { display: flex; gap: 6px; align-items: center; margin: 4px 0 6px; }
+.cmdrow code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 4px 6px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.12); font-size: 11px; user-select: all; }
 #opts .nmax { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 #opts .nmax label { display: flex; gap: 5px; align-items: center; }
 #opts .nmax select { width: auto; }
@@ -628,7 +630,9 @@ body[data-theme="imageboard"] { background: #1d1f21; }
     <button type="button" class="x" id="updLater" title="Lembrar na próxima versão">✕</button>
   </div>
   <div class="how" id="updHow" hidden>
-    O download começou. Para instalar:
+    <b>Jeito mais fácil:</b> rode este comando, que baixa e atualiza tudo sozinho:
+    <div class="cmdrow"><code class="instcmd"></code><button type="button" class="btn" data-copy-cmd>copiar</button></div>
+    Ou instale à mão (o download do ZIP já começou):
     <ol>
       <li>Abra o ZIP baixado.</li>
       <li>Copie os arquivos de dentro da pasta <code>tabux-main</code> para a pasta do Tabux<span id="updDir"></span>, substituindo os antigos.</li>
@@ -752,6 +756,8 @@ body[data-theme="imageboard"] { background: #1d1f21; }
 
     <section>
       <h3>Atualizações e backup</h3>
+      <div class="hint" style="margin-bottom:6px">Para instalar ou atualizar o Tabux em outro computador, ou para configurar a nova aba do Firefox, rode no <span class="instshell">terminal</span>:</div>
+      <div class="cmdrow" style="margin-bottom:8px"><code class="instcmd"></code><button type="button" class="btn" data-copy-cmd>copiar</button></div>
       <label style="display:flex;gap:6px;align-items:center;margin-bottom:4px;cursor:pointer"><input type="checkbox" id="o-upd"> Avisar quando houver versão nova</label>
       <div class="hint" style="margin-bottom:8px">Consulta o arquivo <code>version.json</code> do repositório no GitHub no máximo a cada 6 horas. Nada seu é enviado.</div>
       <button type="button" class="btn" data-act="export">Exportar configurações</button>
@@ -1554,6 +1560,16 @@ $("#gear").onclick = openOpts;
 // [versão, data, mudanças]: a primeira é a atual. O CHANGELOG.md do repositório tem o mesmo conteúdo.
 const CHANGELOG = [
   [
+    "2.3.2",
+    "2026-12-17",
+    [
+      "Instalação de um comando: install.ps1 (Windows) e install.sh (Linux e macOS) baixam o Tabux, configuram o Firefox (página inicial e nova aba) e, rodados de novo, atualizam.",
+      "O instalador reconhece o Firefox snap do Ubuntu e o da Microsoft Store, e guarda cópia de um autoconfig que já existia.",
+      "O aviso de versão nova e a engrenagem (Atualizações e backup) mostram o comando de instalação do seu sistema, com botão de copiar.",
+      "README com seção de instalação rápida."
+    ]
+  ],
+  [
     "2.3.1",
     "2026-12-14",
     [
@@ -1719,6 +1735,22 @@ $("#updWhat").onclick = openChg;
 $("#updLater").onclick = () => { $("#upd").classList.remove("open"); $("#updHow").hidden = true; if (UPD.data) store.set("startUpdateLater", UPD.data.version); };
 $("#chgCheck").onclick = () => checkUpdate(true).then(() => { if (chg.classList.contains("open")) openChg(); });
 if (S.checkUpdates) setTimeout(() => checkUpdate(), 1500); else UPD.data = null;
+
+// comando de instalação de uma linha, conforme o sistema
+const IS_WIN = /Win/i.test(navigator.platform || navigator.userAgent);
+const INSTALL_CMD = IS_WIN
+  ? `irm https://raw.githubusercontent.com/${REPO}/${BRANCH}/install.ps1 | iex`
+  : `curl -fsSL https://raw.githubusercontent.com/${REPO}/${BRANCH}/install.sh | bash`;
+$$(".instcmd").forEach(c => c.textContent = INSTALL_CMD);
+$$(".instshell").forEach(c => c.textContent = IS_WIN ? "PowerShell" : "terminal");
+$$("[data-copy-cmd]").forEach(b => b.onclick = async () => {
+  try { await navigator.clipboard.writeText(INSTALL_CMD); }
+  catch {
+    const sel = getSelection(), r = document.createRange();
+    r.selectNodeContents(b.previousElementSibling); sel.empty(); sel.addRange(r); document.execCommand("copy");
+  }
+  b.textContent = "copiado!"; setTimeout(() => b.textContent = "copiar", 1500);
+});
 
 /* exportar / importar */
 function exportCfg() {

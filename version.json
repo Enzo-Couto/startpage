@@ -1,7 +1,17 @@
 {
-  "version": "2.3.1",
-  "date": "2026-12-14",
+  "version": "2.3.2",
+  "date": "2026-12-17",
   "changelog": [
+    [
+      "2.3.2",
+      "2026-12-17",
+      [
+        "Instalação de um comando: install.ps1 (Windows) e install.sh (Linux e macOS) baixam o Tabux, configuram o Firefox (página inicial e nova aba) e, rodados de novo, atualizam.",
+        "O instalador reconhece o Firefox snap do Ubuntu e o da Microsoft Store, e guarda cópia de um autoconfig que já existia.",
+        "O aviso de versão nova e a engrenagem (Atualizações e backup) mostram o comando de instalação do seu sistema, com botão de copiar.",
+        "README com seção de instalação rápida."
+      ]
+    ],
     [
       "2.3.1",
       "2026-12-14",
